@@ -19,13 +19,5 @@ public class Field : MonoBehaviour
     {
         
     }
-    
-    if(//There is not a last name){
-        //abbrivate first and middle name and return
-    }else()
-    {
-        //abbreivate all names
-    }
-    //String manipulation here
 }
 
