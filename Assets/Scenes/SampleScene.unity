@@ -200,7 +200,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 308076762}
   m_CullTransparentMesh: 1
---- !u!1 &390687093
+--- !u!1 &314064347
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -208,37 +208,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 390687095}
-  - component: {fileID: 390687094}
+  - component: {fileID: 314064349}
+  - component: {fileID: 314064348}
   m_Layer: 0
-  m_Name: CardandShopManager
+  m_Name: ShopAndFieldManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &390687094
+--- !u!114 &314064348
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 390687093}
+  m_GameObject: {fileID: 314064347}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eeb496e0a3167e64b9c3c00da62e7a2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &390687095
+--- !u!4 &314064349
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 390687093}
+  m_GameObject: {fileID: 314064347}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 499.49496, y: 332.57834, z: -2.6762948}
+  m_LocalPosition: {x: 603.05884, y: 461.40887, z: -2.2216544}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -308,7 +308,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 100
     m_Right: 100
-    m_Top: 100
+    m_Top: 25
     m_Bottom: 100
   m_ChildAlignment: 4
   m_StartCorner: 0
@@ -1229,4 +1229,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 1428331743}
   - {fileID: 1975383267}
-  - {fileID: 390687095}
+  - {fileID: 314064349}

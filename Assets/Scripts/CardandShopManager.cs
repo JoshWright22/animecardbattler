@@ -12,13 +12,13 @@ public class CardandShopManager : MonoBehaviour
         Effect effects = new Effect();
         field.AddCard(new Vector2Int(0,0), new ZeroTwo());
         field.AddCard(new Vector2Int(1,0), new Ichigo());
-        field.AddCard(new Vector2Int(2,0), new ZeroTwo());
+        field.AddCard(new Vector2Int(2,0), new Ichigo());
         field.AddCard(new Vector2Int(3,0), new Ichigo());
-        Debug.Log(field.fieldString());
+        Debug.Log(field.ToString());
         field.RowAttack(0);
         field.RemoveCard(new Vector2Int(0,0));
         field.RemoveCard(new Vector2Int(2,0));
-        Debug.Log(field.fieldString());
+        Debug.Log(field.ToString());
     }
 
     // Update is called once per frame

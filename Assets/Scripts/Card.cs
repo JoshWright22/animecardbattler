@@ -13,7 +13,7 @@ public abstract class Card
     public CharacterStat Health { get; set; }
     public CharacterStat combatDamage { get; set; }
     public CharacterStat combatHealth { get; set;}
-    public Vector2Int location { get; set; }
+    public Vector2Int location;
     public int Level;
     public virtual string promoteWithName{  get { return ""; } }
     public virtual string promoteToName{  get { return ""; } }
@@ -71,7 +71,7 @@ public class ZeroTwo : Card
         effects[0] = new Effect
         {
             direction = new Vector2Int(2, 0),
-            combatDamage = new StatModifier(10, StatModType.Flat)
+            combatDamage = new StatModifier(-5, StatModType.Flat)
         };
         return effects;
     }
