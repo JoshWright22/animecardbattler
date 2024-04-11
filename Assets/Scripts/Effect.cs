@@ -12,4 +12,8 @@ public class Effect
     public StatModifier combatHealthBuff { get; set; }
     public StatModifier healthBuff { get; set; }
     public StatModifier damageBuff { get; set; }
+    public override string ToString()
+    {
+        return "Direction: " + direction + " Effects: " + combatDamage + combatHeal + combatDamageBuff + combatHealthBuff + healthBuff + damageBuff;
+    }
 }

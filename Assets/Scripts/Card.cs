@@ -62,6 +62,31 @@ public class ZeroTwo : Card
     
     public ZeroTwo()
     {
+        this.combatDamage = new CharacterStat(5);
+        this.combatHealth = new CharacterStat(5);
+    }
+
+    public override Effect[] onAttack(){
+        Effect[] effects = new Effect[1];
+        effects[0] = new Effect
+        {
+            direction = new Vector2Int(2, 0),
+            combatDamage = new StatModifier(10, StatModType.Flat)
+        };
+        return effects;
+    }
+}
+
+public class Ichigo : Card
+{
+    public override bool IsImplimented{  get { return true; } } 
+    public override string Name { get { return "Ichigo"; } }
+    public override string DisplayName{ get { return "Ogichi"; } }
+    public override string promoteWithName{  get { return "Zero Two"; } }
+    public override string promoteToName{  get { return "!!!TODO!!!"; } }
+    
+    public Ichigo()
+    {
         this.combatDamage = new CharacterStat(10);
         this.combatHealth = new CharacterStat(10);
     }

@@ -6,6 +6,7 @@ using UnityEngine;
 public class Field
 {
     public Card[,] cardField = new Card[4, 3];
+    public bool inCombat = false;
 
     public string fieldString()
     {
@@ -37,10 +38,32 @@ public class Field
         cardField[location.x, location.y] = null;
     }
 
+    public void RemoveDead()
+    {
+        for (int i = 0; i < cardField.GetLength(0); i++)
+        {
+            for (int j = 0; j < cardField.GetLength(1); j++)
+            {
+                if (cardField[i, j] == null || cardField[i, j].combatHealth.Value <= 0)
+                {
+                    cardField[i, j] = null;
+                }
+            }
+        }
+        Debug.Log(fieldString());
+    }
+
     public void RowAttack(int row)
     {
+        inCombat = true;
+        
+        ParseEffects(cardField[0, row].location, cardField[0, row].onAttack(), -1);
+        ParseEffects(cardField[1, row].location, cardField[1, row].onAttack(), -1);
+        ParseEffects(cardField[2, row].location, cardField[2, row].onAttack(), 1);
+        ParseEffects(cardField[3, row].location, cardField[3, row].onAttack(), 1);
         Card attackerEnemy;
         Card attackerFriendly;
+        RemoveDead();
         if (cardField[1, row] != null)
         {
             attackerEnemy = cardField[1, row];
@@ -67,18 +90,18 @@ public class Field
             }
             attackerFriendly = cardField[3, row];
         }
-        ParseEffects(attackerFriendly.location, attackerFriendly.onAttack());
-        ParseEffects(attackerEnemy.location, attackerEnemy.onAttack());
         Effect damageFromFriendly = new Effect();
         damageFromFriendly.direction = attackerEnemy.location - attackerFriendly.location;
         damageFromFriendly.combatDamage = new StatModifier(attackerFriendly.combatDamage.Value * -1, StatModType.Flat);
+        ApplyEffect(attackerFriendly.location, damageFromFriendly);
         Effect damageFromEnemy = new Effect();
         damageFromEnemy.direction =  attackerFriendly.location - attackerEnemy.location;
         damageFromEnemy.combatDamage = new StatModifier(attackerEnemy.combatDamage.Value * -1, StatModType.Flat);
         ApplyEffect(attackerEnemy.location, damageFromEnemy);
+        RemoveDead();
     }
 
-    public void ParseEffects(Vector2Int startingLocation, Effect[] effects)
+    public void ParseEffects(Vector2Int startingLocation, Effect[] effects, int mod)
     {
         if(effects == null)
         {
@@ -86,6 +109,7 @@ public class Field
         }
         foreach (var efct in effects)
         {
+            efct.direction = new Vector2Int(efct.direction.x * mod, efct.direction.y * mod);
             ApplyEffect(startingLocation, efct);
         }
     }
@@ -116,19 +140,26 @@ public class Field
             return;
         }
 
-        //Apply damage and effects on target
-        if (effect.combatDamage != null)
+        if(inCombat)
         {
-            cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatDamage);
-        }
-        if (effect.combatHeal != null)
+            if (effect.combatDamage != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatDamage);
+            }
+            if (effect.combatHeal != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHeal);
+            }
+            // cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
+            // cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
+            // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
+            // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+        }else
         {
-            cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHeal);
+            // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
+            // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
         }
-        // cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
-        // cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
-        // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
-        // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+        
         Debug.Log(startingLocation + " Applied effects to: " + targetLocation);
         
     }
