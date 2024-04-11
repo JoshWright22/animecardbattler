@@ -6,28 +6,63 @@ using UnityEngine;
 [System.Serializable]
 public abstract class Card 
 {
+    public virtual bool IsImplimented{  get { return false; } }
     public abstract string Name{ get; }
     public abstract string DisplayName{ get; }
     public CharacterStat Damage { get; set; }
     public CharacterStat Health { get; set; }
+    public CharacterStat combatDamage { get; set; }
+    public CharacterStat combatHealth { get; set;}
+    public Vector2Int location { get; set; }
     public int Level;
     public virtual string promoteWithName{  get { return ""; } }
     public virtual string promoteToName{  get { return ""; } }
-    public virtual void onStart(){
+    public virtual Effect[] onStart(){
         Debug.Log("onStart was not overridden and run on:" + Name);
+        return null;
     }
-    public virtual void onAttack(){
+    public virtual Effect[] onAttack(){
         Debug.Log("onAttack was not overridden and run on:" + Name);
+        return null;
     }
-    public virtual void onBuy(){
+    public virtual Effect[] onBuy(){
         Debug.Log("onBuy was not overridden and run on:" + Name);
+        return null;
     }
+    public virtual Effect[] onDeath(){
+        Debug.Log("onDeath was not overridden and run on:" + Name);
+        return null;
+    }
+    public virtual Effect[] onSell(){
+        Debug.Log("onSell was not overridden and run on:" + Name);
+        return null;
+    }
+    public virtual Effect[] onLevelup(){
+        Debug.Log("onLevelup was not overridden and run on:" + Name);
+        return null;
+    }
+    public string cardString()
+    {
+        if (Name == null || combatHealth == null || combatDamage == null)
+        {
+            return " None  0 0";
+        }
+        return " " + Name + " " + combatDamage.Value + " " + combatHealth.Value;
+    }
+
 }
 
 public class ZeroTwo : Card
 {
+    public override bool IsImplimented{  get { return true; } } 
     public override string Name { get { return "Zero Two"; } }
     public override string DisplayName{ get { return "Two Zero"; } }
     public override string promoteWithName{  get { return "Ichigo"; } }
     public override string promoteToName{  get { return "!!!TODO!!!"; } }
+    
+    public ZeroTwo()
+    {
+        this.combatDamage = new CharacterStat(10);
+        this.combatHealth = new CharacterStat(10);
+    }
 }

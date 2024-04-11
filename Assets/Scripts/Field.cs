@@ -1,22 +1,135 @@
 using System.Collections;
 using System.Collections.Generic;
+using Kryz.CharacterStats;
 using UnityEngine;
 
-public class Field : MonoBehaviour
+public class Field
 {
-    // Start is called before the first frame update
-    void Start()
+    public Card[,] cardField = new Card[4, 3];
+
+    public string fieldString()
     {
-        ZeroTwo myWaifuTester = new ZeroTwo();
-        Debug.Log(myWaifuTester.Name);
-        myWaifuTester.onBuy();
-        myWaifuTester.Level = 1;
-        Debug.Log(myWaifuTester.Level);
+        string outString = "";
+        for (int i = 0; i < cardField.GetLength(0); i++)
+        {
+            for (int j = 0; j < cardField.GetLength(1); j++)
+            {
+                if (cardField[i, j] != null)
+                {
+                    outString += "\t" + cardField[i, j].cardString() + "\t";
+                }
+                else{
+                    outString += "\t" + " None  0 0" + "\t";
+                }
+            }
+            outString += "\n";
+        }
+        return outString;
+    }
+    public void AddCard(Vector2Int loc, Card card)
+    {
+        card.location = loc;
+        cardField[loc.x, loc.y] = card;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void RemoveCard(Vector2Int location)
     {
+        cardField[location.x, location.y] = null;
+    }
+
+    public void RowAttack(int row)
+    {
+        Card attackerEnemy;
+        Card attackerFriendly;
+        if (cardField[1, row] != null)
+        {
+            attackerEnemy = cardField[1, row];
+        }
+        else
+        {
+            if(cardField[0, row] == null)
+            {
+                Debug.Log("No Cards in this row");
+                return;
+            }
+            attackerEnemy = cardField[0, row];
+        }
+        if (cardField[2, row] != null)
+        {
+            attackerFriendly = cardField[2, row];
+        }
+        else
+        {
+            if(cardField[3, row] == null)
+            {
+                Debug.Log("No Cards in this row");
+                return;
+            }
+            attackerFriendly = cardField[3, row];
+        }
+        ParseEffects(attackerFriendly.location, attackerFriendly.onAttack());
+        ParseEffects(attackerEnemy.location, attackerEnemy.onAttack());
+        Effect damageFromFriendly = new Effect();
+        damageFromFriendly.direction = attackerEnemy.location - attackerFriendly.location;
+        damageFromFriendly.combatDamage = new StatModifier(attackerFriendly.combatDamage.Value * -1, StatModType.Flat);
+        Effect damageFromEnemy = new Effect();
+        damageFromEnemy.direction =  attackerFriendly.location - attackerEnemy.location;
+        damageFromEnemy.combatDamage = new StatModifier(attackerEnemy.combatDamage.Value * -1, StatModType.Flat);
+        ApplyEffect(attackerEnemy.location, damageFromEnemy);
+    }
+
+    public void ParseEffects(Vector2Int startingLocation, Effect[] effects)
+    {
+        if(effects == null)
+        {
+            return;
+        }
+        foreach (var efct in effects)
+        {
+            ApplyEffect(startingLocation, efct);
+        }
+    }
+
+    public void ApplyEffect(Vector2Int startingLocation, Effect effect)
+    {
+        if(effect == null)
+        {
+            return;
+        }
+
+        Vector2Int targetLocation = effect.direction + startingLocation;
+        //Check if starting location and effect targeting location are valid
+        if(startingLocation.x > cardField.GetLength(0) || startingLocation.y > cardField.GetLength(1) || startingLocation.x < 0 || startingLocation.y < 0)
+        {
+            Debug.Log("Starting Location was Invalid.");
+            return;
+        }
+        if(targetLocation.x > cardField.GetLength(0) || targetLocation.y > cardField.GetLength(1) || targetLocation.x < 0 || targetLocation.y < 0)
+        {
+            Debug.Log("Target Location was Invalid.");
+            return;
+        }
+
+        if(cardField[targetLocation.x, targetLocation.y] == null)
+        {
+            Debug.Log("Target Location has no Card.");
+            return;
+        }
+
+        //Apply damage and effects on target
+        if (effect.combatDamage != null)
+        {
+            cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatDamage);
+        }
+        if (effect.combatHeal != null)
+        {
+            cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHeal);
+        }
+        // cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
+        // cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
+        // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
+        // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+        Debug.Log(startingLocation + " Applied effects to: " + targetLocation);
         
     }
 }
