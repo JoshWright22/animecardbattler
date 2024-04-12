@@ -123,6 +123,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &71670446 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 7595937591459020794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &117099313 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
@@ -139,6 +144,7 @@ GameObject:
   - component: {fileID: 308076763}
   - component: {fileID: 308076765}
   - component: {fileID: 308076764}
+  - component: {fileID: 308076766}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -160,10 +166,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 394717158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.000015186994}
-  m_SizeDelta: {x: 174.1244, y: 238.6136}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &308076764
 MonoBehaviour:
@@ -200,6 +206,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 308076762}
   m_CullTransparentMesh: 1
+--- !u!114 &308076766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308076762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daf7f09ac63989f4081aea8ab60a7508, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  image: {fileID: 308076764}
+  cardManager: {fileID: 0}
+  parentAfterDrag: {fileID: 0}
 --- !u!1 &314064347
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +270,30 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
   m_PrefabInstance: {fileID: 7595937591459020794}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &394717161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71670446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 200, y: 300}
+  m_Spacing: {x: 0, y: 0}
+  m_Constraint: 0
+  m_ConstraintCount: 2
 --- !u!1 &416866846
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,6 +510,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
       value: CardSlot (3)
@@ -562,6 +611,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
       value: CardSlot (4)
@@ -659,6 +716,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
       value: CardSlot (5)
@@ -756,6 +821,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
       value: CardSlot (2)
@@ -965,6 +1038,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
       value: CardSlot (1)
@@ -1130,8 +1211,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 416866847}
     m_Modifications:
+    - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: cardCordinates.x
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
+      value: CardSlot
+      objectReference: {fileID: 0}
+    - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      propertyPath: m_TagString
       value: CardSlot
       objectReference: {fileID: 0}
     - target: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
@@ -1220,7 +1309,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 308076763}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 394717161}
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -1,18 +1,39 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-public class CardInteract : MonoBehaviour
+public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField]
+    private RawImage image;
+    [SerializeField]
+    private CardandShopManager cardManager;
+    [HideInInspector]
+    public Transform parentAfterDrag;
+    [HideInInspector]
+    public Card card;
+
+    public void OnBeginDrag(PointerEventData eventData)
     {
-        
+        //cardManager.pickup(card.location);
+        parentAfterDrag = transform.parent;
+        transform.SetParent(transform.root);
+        transform.SetAsLastSibling();
+        image.raycastTarget = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnDrag(PointerEventData eventData)
     {
+        transform.position = Input.mousePosition;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        transform.SetParent(parentAfterDrag);
+        image.raycastTarget = true;
+    }
+
+    private void Start() {
         
     }
 }

@@ -14,9 +14,16 @@ public abstract class Card
     public CharacterStat combatDamage { get; set; }
     public CharacterStat combatHealth { get; set;}
     public Vector2Int location;
-    public int Level;
+    public int level = 1;
+    public int experience = 0;
     public virtual string promoteWithName{  get { return ""; } }
     public virtual string promoteToName{  get { return ""; } }
+    public void gainXP(int i)
+    {
+        int tempExperience = experience + i;
+        experience = tempExperience % 3;
+        level = tempExperience / 3 + 1;
+    }
     public virtual Effect[] onStart(){
         Debug.Log("onStart was not overridden and run on:" + Name);
         return null;
@@ -67,6 +74,7 @@ public class ZeroTwo : Card
     }
 
     public override Effect[] onAttack(){
+        
         Effect[] effects = new Effect[1];
         effects[0] = new Effect
         {
