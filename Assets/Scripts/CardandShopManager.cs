@@ -7,6 +7,7 @@ public class CardandShopManager : MonoBehaviour
 {
     [HideInInspector]
     public Field field = new Field();
+    public GameObject[] fieldSlots = new GameObject[12];
     [HideInInspector]
     public enum CardPlaces{
         None,
@@ -45,8 +46,8 @@ public class CardandShopManager : MonoBehaviour
                 return;
             case CardPlaces.Field:
                 field.AddCard(pos, Card.Create(card.type));
-
-                //Instantiate(myPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+                
+                Instantiate(cardPrefab);
                 return;
             case CardPlaces.Hand:
             return;
@@ -54,6 +55,27 @@ public class CardandShopManager : MonoBehaviour
                 return;
         }
     }
+
+    // public Card UpdateCard(CardPlaces place, Vector2Int pos, Card card) {
+    //     switch (place)
+    //     {
+    //         case CardPlaces.None: 
+    //             return;
+    //         case CardPlaces.Shop:
+    //             return;
+    //         case CardPlaces.Field:
+    //             field.AddCard(pos, Card.Create(card.type));
+                
+    //             //Instantiate(myPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+    //             return;
+    //         case CardPlaces.Hand:
+    //         return;
+    //         default:
+    //             return;
+    //     }
+    // }
+
+
     // public Card CombineCards(Card firstCard, Card secondCard)
     // {
     //     if (firstCard == null || secondCard == null)

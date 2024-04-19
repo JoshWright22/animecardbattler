@@ -160,5 +160,8 @@ public class Field
         Debug.Log(startingLocation + " Applied effects to: " + targetLocation);
         
     }
+    public Card UpdateCard(Vector2Int loc) {
+        return cardField[loc.x, loc.y];
+    }
 }
 

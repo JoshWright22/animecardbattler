@@ -143,11 +143,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
@@ -238,6 +238,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &163814995 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 163814994}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &308076763 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1564968740943182095, guid: 954221c1fe9809849889066957e92364, type: 3}
@@ -596,6 +601,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &634014816 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 634014815}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &688026165 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
@@ -611,7 +621,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
@@ -702,6 +712,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &707401631 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 707401630}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &794432496 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
@@ -721,7 +736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
@@ -812,6 +827,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &837540410 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 837540409}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &989740013 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8510414846605311136, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
@@ -827,7 +847,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
@@ -922,6 +942,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &1093945851 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 1093945850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1139547826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -932,7 +957,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
@@ -1027,6 +1052,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &1139547827 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 1139547826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1330029594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1037,11 +1067,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
@@ -1132,6 +1162,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &1330029595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 1330029594}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1384026594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1142,7 +1177,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
@@ -1237,6 +1272,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &1384026595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 1384026594}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1428331739
 GameObject:
   m_ObjectHideFlags: 0
@@ -1369,7 +1409,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
@@ -1464,6 +1504,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &1900289170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 1900289169}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1975383264
 GameObject:
   m_ObjectHideFlags: 0
@@ -1542,7 +1587,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
@@ -1637,6 +1682,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &2115804539 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 2115804538}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2139564184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1651,7 +1701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
@@ -1742,6 +1792,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+--- !u!1 &2139564185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
+  m_PrefabInstance: {fileID: 2139564184}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6549023578689274311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1839,6 +1894,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 954221c1fe9809849889066957e92364, type: 3}
+--- !u!1 &6549023578689274312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 716787666915974387, guid: 954221c1fe9809849889066957e92364, type: 3}
+  m_PrefabInstance: {fileID: 6549023578689274311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7308243115245818899
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1851,6 +1911,62 @@ PrefabInstance:
       propertyPath: m_Name
       value: ieldManagerdManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: cardPrefab
+      value: 
+      objectReference: {fileID: 6549023578689274312}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldGameObject
+      value: 
+      objectReference: {fileID: 416866846}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[0]
+      value: 
+      objectReference: {fileID: 71670446}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[1]
+      value: 
+      objectReference: {fileID: 1900289170}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[2]
+      value: 
+      objectReference: {fileID: 1384026595}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[3]
+      value: 
+      objectReference: {fileID: 707401631}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[4]
+      value: 
+      objectReference: {fileID: 1093945851}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[5]
+      value: 
+      objectReference: {fileID: 1139547827}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[6]
+      value: 
+      objectReference: {fileID: 1330029595}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[7]
+      value: 
+      objectReference: {fileID: 163814995}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[8]
+      value: 
+      objectReference: {fileID: 2115804539}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[9]
+      value: 
+      objectReference: {fileID: 837540410}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[10]
+      value: 
+      objectReference: {fileID: 2139564185}
+    - target: {fileID: 7380099444851766385, guid: cfd002762fcdd55408736aea6286c255, type: 3}
+      propertyPath: fieldSlots.Array.data[11]
+      value: 
+      objectReference: {fileID: 634014816}
     - target: {fileID: 8311295149162512338, guid: cfd002762fcdd55408736aea6286c255, type: 3}
       propertyPath: m_LocalPosition.x
       value: 603.05884
@@ -1906,7 +2022,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3662193857731031879, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: cardCordinates.x
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4929652135962748353, guid: 7f32ec4b5de1114448943b3816ebe19f, type: 3}
       propertyPath: m_Name
