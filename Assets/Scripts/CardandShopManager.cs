@@ -4,25 +4,13 @@ using UnityEngine;
 
 public class CardandShopManager : MonoBehaviour
 {
-    private Field field;
-    public void pickup(Vector2Int location)
-    {
-        if(location.x == 4)
-        {
-            //Shop Logic
-        }
-        else
-        {
-            field.PickupCard(location);
-        }
-    }
-
+    public Field field;
     
     // Start is called before the first frame update
     void Start()
     {
         //Establish the field and shop
-        Field field = new Field();
+        field = new Field();
         Effect effects = new Effect();
         field.AddCard(new Vector2Int(0,0), new ZeroTwo());
         field.AddCard(new Vector2Int(1,0), new Ichigo());
@@ -36,5 +24,10 @@ public class CardandShopManager : MonoBehaviour
     void Update()
     {
         //
+    }
+
+    public void PrintField()
+    {
+        Debug.Log(field.ToString());
     }
 }

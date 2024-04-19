@@ -9,7 +9,6 @@ public class Field
     public Card[,] cardField = new Card[4, 3];
     public bool inCombat = false;
     public Card draggingCard;
-    public Card[] cardShop = new Card[6];
     public override string ToString()
     {
         string outString = "";
@@ -31,49 +30,12 @@ public class Field
     }
     public void AddCard(Vector2Int loc, Card card)
     {
-        if(cardField[loc.x, loc.y] != null)
-        {
-            throw new Exception(cardField[loc.x, loc.y] + " the card is already at: " + loc);
-        }
         cardField[loc.x, loc.y] = card;
         cardField[loc.x, loc.y].location = loc;
     }
     public void RemoveCard(Vector2Int loc)
     {
         cardField[loc.x, loc.y] = null;
-    }
-    public void PickupCard(Vector2Int loc)
-    {
-        if(draggingCard != null)
-        {
-            throw new Exception("You cannot call pickup card when you already are carrying one.");
-        }
-        if(inCombat)
-        {
-            return;
-        }
-        draggingCard = cardField[loc.x, loc.y];
-        RemoveCard(loc);
-
-    }
-    public void PlaceCard(Vector2Int loc){
-        if(draggingCard == null)
-        {
-            throw new Exception("You cannot call place card when you are not carrying one.");
-        }
-        if(cardField[loc.x, loc.y] == draggingCard)
-        {
-            cardField[loc.x, loc.y].gainXP(1);
-            draggingCard = null;
-        }
-        else{
-            if(inCombat)
-            {
-                return;
-            }
-            AddCard(loc, draggingCard);
-        }
-        
     }
     public void RemoveDead()
     {

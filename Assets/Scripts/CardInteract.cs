@@ -12,6 +12,16 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public Transform parentAfterDrag;
     [HideInInspector]
     public Card card;
+    [HideInInspector]
+    public bool isInShop;
+
+    private void Start() {
+        cardManager = GameObject.FindGameObjectWithTag("ShopAndFieldManager").GetComponent<CardandShopManager>();
+    }
+
+    private void Update() {
+        
+    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -29,11 +39,16 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (isInShop)
+        {
+
+        }
         transform.SetParent(parentAfterDrag);
         image.raycastTarget = true;
     }
 
-    private void Start() {
-        
+    public void DroppedOn(Transform droppedOnObject)
+    {
+
     }
 }
