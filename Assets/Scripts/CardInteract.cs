@@ -14,13 +14,18 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public Card card;
     [HideInInspector]
     public bool isInShop;
+    public Text textName;
+    public Text textHealth;
+    public Text textDamage;
 
     private void Start() {
         cardManager = GameObject.FindGameObjectWithTag("ShopAndFieldManager").GetComponent<CardandShopManager>();
     }
 
     private void Update() {
-        
+        // textName.text = card.Name;
+        // textHealth.text = card.Health.Value.ToString();
+        // textDamage.text = card.Damage.Value.ToString();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -47,8 +52,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         image.raycastTarget = true;
     }
 
-    public void DroppedOn(Transform droppedOnObject)
-    {
-
+    public void AssignCard(Card cardInput){
+        card = cardInput;
     }
 }

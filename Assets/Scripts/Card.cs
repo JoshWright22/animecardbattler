@@ -1,12 +1,29 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Kryz.CharacterStats;
 using UnityEngine;
 
 [System.Serializable]
+
+
+
 public abstract class Card 
 {
+    public enum CardType{None, ZeroTwo, Ichigo, Strelitzia}
+    public static Card Create(CardType  cardType)
+    {
+       switch (cardType)
+       {
+           case CardType.None: return null;
+           case CardType.ZeroTwo: return new ZeroTwo();
+           case CardType.Ichigo: return new Ichigo();
+           case CardType.Strelitzia: return new Strelitzia();
+           default: throw new ArgumentOutOfRangeException();
+       }
+    }
     public virtual bool IsImplimented{  get { return false; } }
+    public abstract CardType type{ get; }
     public abstract string Name{ get; }
     public abstract string DisplayName{ get; }
     public CharacterStat Damage { get; set; }
@@ -17,7 +34,7 @@ public abstract class Card
     public int level = 1;
     public int experience = 0;
     public virtual string promoteWithName{  get { return ""; } }
-    public virtual string promoteToName{  get { return ""; } }
+    public virtual CardType promoteToName{  get { return CardType.None; } }
     public void gainXP(int i)
     {
         int tempExperience = experience + i;
@@ -62,10 +79,11 @@ public abstract class Card
 public class ZeroTwo : Card
 {
     public override bool IsImplimented{  get { return true; } } 
+    public override CardType type{ get{ return CardType.ZeroTwo; } }
     public override string Name { get { return "Zero Two"; } }
     public override string DisplayName{ get { return "Two Zero"; } }
     public override string promoteWithName{  get { return "Ichigo"; } }
-    public override string promoteToName{  get { return "!!!TODO!!!"; } }
+    public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     
     public ZeroTwo()
     {
@@ -88,14 +106,31 @@ public class ZeroTwo : Card
 public class Ichigo : Card
 {
     public override bool IsImplimented{  get { return true; } } 
+    public override CardType type{ get{ return CardType.Ichigo; } }
     public override string Name { get { return "Ichigo"; } }
     public override string DisplayName{ get { return "Ogichi"; } }
     public override string promoteWithName{  get { return "Zero Two"; } }
-    public override string promoteToName{  get { return "!!!TODO!!!"; } }
+    public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     
     public Ichigo()
     {
         this.combatDamage = new CharacterStat(10);
         this.combatHealth = new CharacterStat(10);
+    }
+}
+
+public class Strelitzia: Card
+{
+    public override bool IsImplimented{  get { return true; } } 
+    public override CardType type{ get{ return CardType.Strelitzia; } }
+    public override string Name { get { return "Strelitzia"; } }
+    public override string DisplayName{ get { return "Sterlizzi"; } }
+    public override string promoteWithName{  get { return "None"; } }
+    public override CardType promoteToName{  get { return CardType.None; } }
+    
+    public Strelitzia()
+    {
+        this.combatDamage = new CharacterStat(25);
+        this.combatHealth = new CharacterStat(25);
     }
 }
