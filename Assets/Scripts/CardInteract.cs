@@ -13,13 +13,20 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public Card card;
     [HideInInspector]
     public bool inCombat;
+    public bool inShop;
     public TMP_Text textName;
     public TMP_Text textHealth;
     public TMP_Text textDamage;
+    [SerializeField]
+    private Buymanager buymanager;
+    [HideInInspector]
+    public Transform dropOnParent;
 
     private void Start() {
         card = Card.Create(Card.CardType.Random);
         inCombat = false;
+        inShop = true;
+        buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
     }
 
     private void Update() {
@@ -49,7 +56,24 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        transform.SetParent(parentAfterDrag);
+        if (dropOnParent == null)
+        {
+            transform.SetParent(parentAfterDrag);
+        }
+        else if(inShop && dropOnParent.tag == "CardSlot" && buymanager.gold >= this.card.price)
+        {
+            buymanager.buy(this.card);
+            transform.SetParent(dropOnParent);
+            this.inShop = false;
+        }else if(!inShop && dropOnParent.tag == "CardSlot")
+        {
+            transform.SetParent(dropOnParent);
+        }else
+        {
+            transform.SetParent(parentAfterDrag);
+        }
+        
+        
         image.raycastTarget = true;
     }
 

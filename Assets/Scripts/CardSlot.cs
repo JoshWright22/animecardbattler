@@ -15,8 +15,9 @@ public class CardSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
+        
         GameObject data = eventData.pointerDrag;
-        data.GetComponent<CardInteract>().parentAfterDrag = transform;
+        data.GetComponent<CardInteract>().dropOnParent = transform;
         if(transform.childCount > 0)
         {
             //data.GetComponent<CardInteract>().DroppedOn(this.gameObject.transform.GetChild(0));

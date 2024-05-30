@@ -1,17 +1,22 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Buymanager : MonoBehaviour
 {
-    private int gold = 0;
+    public int gold = 0;
     [SerializeField]
-    private CardSlot[] shopSlots = new CardSlot[5];
+    private BuySlot[] shopSlots = new BuySlot[5];
+    public TMP_Text textGold;
+    // public TMP_Text textHealth;
+    // public TMP_Text textDamage;
 
     void newRound()
     {
         gold += 10;
+        
     }
     // Start is called before the first frame update
     void Start()
@@ -22,6 +27,23 @@ public class Buymanager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        textGold.text = "Gold: " + gold.ToString();
+    }
+
+    public void respawnAll()
+    {
+        if (gold >= 1){
+            gold -= 1;
+            foreach (var slot in shopSlots)
+            {
+                slot.spawnRandomCard();
+            }
+        }
         
+    }
+
+    public void buy(Card card)
+    {
+        gold -= card.price;
     }
 }

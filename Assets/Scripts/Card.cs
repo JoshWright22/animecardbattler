@@ -23,8 +23,7 @@ public abstract class Card
             }
             cardType = randomCardType;
         }
-        
-        Debug.Log(cardType);
+
         switch (cardType)
         {
            case CardType.None: return null;
@@ -46,6 +45,7 @@ public abstract class Card
     public Vector2Int location;
     public int level = 1;
     public int experience = 0;
+    public virtual int price{  get { return 3; } }
     public virtual string promoteWithName{  get { return ""; } }
     public virtual CardType promoteToName{  get { return CardType.None; } }
     public void gainXP(int i)
@@ -98,7 +98,6 @@ public class ZeroTwo : Card
     public override string Description { get { return "TODO:TEMP"; } }
     public override string promoteWithName{  get { return "Ichigo"; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
-    
     public ZeroTwo()
     {
         this.Damage = new CharacterStat(5);
