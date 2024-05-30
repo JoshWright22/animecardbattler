@@ -89,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17bdfd924885f0f4c9ab39a4bd773cdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cardCordinates: {x: 0, y: 0}
 --- !u!114 &1884245878294985592
 MonoBehaviour:
   m_ObjectHideFlags: 0
