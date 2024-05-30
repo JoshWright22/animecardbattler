@@ -1,31 +1,36 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
     [SerializeField]
-    private RawImage image;
-    [SerializeField]
-    private CardandShopManager cardManager;
+    private Image image;
     [HideInInspector]
     public Transform parentAfterDrag;
     [HideInInspector]
     public Card card;
     [HideInInspector]
-    public bool isInShop;
-    public Text textName;
-    public Text textHealth;
-    public Text textDamage;
+    public bool inCombat;
+    public TMP_Text textName;
+    public TMP_Text textHealth;
+    public TMP_Text textDamage;
 
     private void Start() {
-        cardManager = GameObject.FindGameObjectWithTag("ShopAndFieldManager").GetComponent<CardandShopManager>();
+        card = Card.Create(Card.CardType.Random);
+        inCombat = false;
     }
 
     private void Update() {
-        // textName.text = card.Name;
-        // textHealth.text = card.Health.Value.ToString();
-        // textDamage.text = card.Damage.Value.ToString();
+        textName.text = card.Name;
+        if (inCombat) {
+            textDamage.text = card.combatDamage.Value.ToString();
+            textHealth.text = card.combatHealth.Value.ToString();
+        }else{
+            textHealth.text = card.Health.Value.ToString();
+            textDamage.text = card.Damage.Value.ToString();
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -44,10 +49,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (isInShop)
-        {
-
-        }
         transform.SetParent(parentAfterDrag);
         image.raycastTarget = true;
     }

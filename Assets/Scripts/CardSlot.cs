@@ -5,7 +5,14 @@ using UnityEngine.EventSystems;
 
 public class CardSlot : MonoBehaviour, IDropHandler
 {
+    public bool isBuyer;
     public Vector2 cardCordinates;
+    void Start() {
+        if (isBuyer) {
+            spawnRandomCard();
+        }
+    }
+
     public void OnDrop(PointerEventData eventData)
     {
         GameObject data = eventData.pointerDrag;
@@ -19,5 +26,10 @@ public class CardSlot : MonoBehaviour, IDropHandler
            
         }
         
+    }
+
+    public void spawnRandomCard()
+    {
+
     }
 }
