@@ -16,6 +16,11 @@ public class CardSlot : MonoBehaviour, IDropHandler
         }
     }
 
+    public Card getCard()
+    {
+        return cardObject.GetComponent<CardInteract>().card;
+    }
+
     public void OnDrop(PointerEventData eventData)
     {
         GameObject data = eventData.pointerDrag;

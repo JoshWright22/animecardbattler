@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Kryz.CharacterStats;
 using UnityEngine;
 
@@ -18,7 +19,7 @@ public class Field
             {
                 if (cardField[i, j] != null)
                 {
-                    outString += "\t" + cardField[i, j].cardString() + "\t";
+                    outString += "\t" + cardField[i, j] + "\t";
                 }
                 else{
                     outString += "\t" + " None  0 0" + "\t";

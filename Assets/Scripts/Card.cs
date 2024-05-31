@@ -89,7 +89,8 @@ public abstract class Card
         Debug.Log("onLevelup was not overridden and run on:" + Name);
         return null;
     }
-    public string cardString()
+    
+    public string toString()
     {
         if (Name == null || combatHealth == null || combatDamage == null)
         {

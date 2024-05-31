@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 
@@ -10,14 +11,24 @@ public class Buymanager : MonoBehaviour
     [SerializeField]
     private BuySlot[] shopSlots = new BuySlot[5];
     public TMP_Text textGold;
-    // public TMP_Text textHealth;
+    public TMP_Text textHealth;
+    
     // public TMP_Text textDamage;
-
     void newRound()
     {
         gold += 10;
         
     }
+
+    public void enterCombat()
+    {
+        foreach (CardSlot slot in shopSlots)
+        {
+            Team currentTeam = new Team();
+            currentTeam.totalCards
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
