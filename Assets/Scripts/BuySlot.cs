@@ -3,47 +3,57 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BuySlot : MonoBehaviour, IDropHandler, IPointerDownHandler
+public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler
 {
+    public bool isFrozen;
+    public GameObject freezeImage;
     void Start() {
         spawnRandomCard();
     }
-    [SerializeField]
-    private GameObject cardObject;
-    public bool isFrozen;
 
-    public void OnDrop(PointerEventData eventData)
-    {
-        GameObject data = eventData.pointerDrag;
-        data.GetComponent<CardInteract>().dropOnParent = transform;
-        if(transform.childCount > 0)
-        {
-            //data.GetComponent<CardInteract>().DroppedOn(this.gameObject.transform.GetChild(0));
+    private void Update() {
+        if (isFrozen){
+            freezeImage.SetActive(true);
+        }else{
+            freezeImage.SetActive(false);
         }
-        else
-        {
-           
-        }
-        
     }
 
-    public void spawnRandomCard()
+    public override void spawnRandomCard()
     {
         if(!isFrozen)
         {
             foreach(Transform child in this.transform)
             {
-                Destroy(child.gameObject);
+                if(child.tag == "Card")
+                {
+                    Destroy(child.gameObject);
+                }
             }
             Instantiate(cardObject, this.transform);
         }
-        
     }
 
     public void OnPointerDown (PointerEventData eventData) 
 	{
 		if (eventData.button == PointerEventData.InputButton.Right) {
-            isFrozen = !isFrozen;
+            bool thereisNoCard = false;
+            foreach(Transform child in this.transform)
+            {
+                if(child.tag == "Card")
+                {
+                    thereisNoCard = false;
+                    break;
+                }
+                thereisNoCard = true;
+            }
+            
+            if(thereisNoCard){
+                isFrozen = false;
+            }else{
+                isFrozen = !isFrozen;
+            }
+            
         }
 	}
 }

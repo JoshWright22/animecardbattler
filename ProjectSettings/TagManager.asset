@@ -6,6 +6,9 @@ TagManager:
   tags:
   - CardSlot
   - ShopAndFieldManager
+  - BuySlot
+  - BuyManager
+  - Card
   layers:
   - Default
   - TransparentFX

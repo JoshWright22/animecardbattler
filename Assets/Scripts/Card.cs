@@ -11,6 +11,7 @@ using UnityEngine;
 public abstract class Card 
 {
     public enum CardType{None, ZeroTwo, Ichigo, Strelitzia, Random}
+    
     public static Card Create(CardType  cardType)
     {
         if(cardType == CardType.Random)
@@ -44,15 +45,25 @@ public abstract class Card
     public CharacterStat combatHealth { get; set;}
     public Vector2Int location;
     public int level = 1;
-    public int experience = 0;
+    public int experience = 1;
+    public bool canGainXP = false;
     public virtual int price{  get { return 3; } }
     public virtual string promoteWithName{  get { return ""; } }
     public virtual CardType promoteToName{  get { return CardType.None; } }
-    public void gainXP(int i)
+    public void gainXP(Card card)
     {
-        int tempExperience = experience + i;
-        experience = tempExperience % 3;
-        level = tempExperience / 3 + 1;
+        if(!canGainXP)
+        {
+            return;
+        }
+        experience += card.experience;
+        level = (int)Math.Floor((experience / 3.0) + 1);
+        if(level >= 3)
+        {
+            level = 3;
+            experience = (level - 1) * 3;
+            canGainXP = false;
+        }
     }
     public virtual Effect[] onStart(){
         Debug.Log("onStart was not overridden and run on:" + Name);
@@ -96,10 +107,11 @@ public class ZeroTwo : Card
     public override string Name { get { return "Zero Two"; } }
     public override string DisplayName{ get { return "Two Zero"; } }
     public override string Description { get { return "TODO:TEMP"; } }
-    public override string promoteWithName{  get { return "Ichigo"; } }
+    public override string promoteWithName{  get { return "None"; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     public ZeroTwo()
     {
+        canGainXP = true;
         this.Damage = new CharacterStat(5);
         this.Health = new CharacterStat(5);
         this.combatDamage = this.Damage;
@@ -125,11 +137,12 @@ public class Ichigo : Card
     public override string Name { get { return "Ichigo"; } }
     public override string DisplayName{ get { return "Ogichi"; } }
     public override string Description { get { return "TODO:TEMP"; } }
-    public override string promoteWithName{  get { return "Zero Two"; } }
+    public override string promoteWithName{  get { return "None"; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     
     public Ichigo()
     {
+        canGainXP = true;
         this.Damage = new CharacterStat(10);
         this.Health = new CharacterStat(10);
         this.combatDamage = this.Damage;

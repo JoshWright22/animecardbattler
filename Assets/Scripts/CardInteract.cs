@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
+using System.Xml.Serialization;
 
 public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
@@ -17,6 +18,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public TMP_Text textName;
     public TMP_Text textHealth;
     public TMP_Text textDamage;
+    public TMP_Text textExperience;
+    public TMP_Text textLevel;
     [SerializeField]
     private Buymanager buymanager;
     [HideInInspector]
@@ -31,6 +34,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 
     private void Update() {
         textName.text = card.Name;
+        textLevel.text = card.level.ToString();
+        textExperience.text = (card.experience - 1).ToString() + "/2";
         if (inCombat) {
             textDamage.text = card.combatDamage.Value.ToString();
             textHealth.text = card.combatHealth.Value.ToString();
@@ -60,13 +65,16 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         {
             transform.SetParent(parentAfterDrag);
         }
-        else if(inShop && dropOnParent.tag == "CardSlot" && buymanager.gold >= this.card.price)
+        else if(inShop && dropOnParent.tag == "CardSlot" && buymanager.gold >= this.card.price && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
             buymanager.buy(this.card);
-            transform.SetParent(dropOnParent);
+            parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
             this.inShop = false;
+            card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
+            transform.SetParent(dropOnParent);
         }else if(!inShop && dropOnParent.tag == "CardSlot")
         {
+            card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
             transform.SetParent(dropOnParent);
         }else
         {

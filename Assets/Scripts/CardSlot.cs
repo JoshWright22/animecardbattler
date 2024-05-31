@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Kryz.CharacterStats;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -7,6 +8,8 @@ public class CardSlot : MonoBehaviour, IDropHandler
 {
     public bool isBuyer;
     public Vector2 cardCordinates;
+    [SerializeField]
+    public GameObject cardObject;
     void Start() {
         if (isBuyer) {
             spawnRandomCard();
@@ -15,22 +18,85 @@ public class CardSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
-        
         GameObject data = eventData.pointerDrag;
         data.GetComponent<CardInteract>().dropOnParent = transform;
-        if(transform.childCount > 0)
+    }
+
+    public virtual Card CombineCards(Card card)
+    {
+        Card childCard = null;
+        bool thereisNoCard = true;
+        foreach(Transform child in this.transform)
         {
-            //data.GetComponent<CardInteract>().DroppedOn(this.gameObject.transform.GetChild(0));
+            if(child.tag == "Card")
+            {
+                childCard = child.GetComponent<CardInteract>().card;
+                thereisNoCard = false;
+                break;
+            }
         }
-        else
-        {
-           
+        if(thereisNoCard || childCard == null){
+            return card;
+        }else{
+            foreach(Transform child in this.transform)
+            {
+                if(child.tag == "Card")
+                {
+                    Destroy(child.gameObject);
+                }
+            }
+            if(card.Name == childCard.Name)
+            {
+                if (childCard.Damage.Value > card.Damage.Value)
+                {
+                    card.Damage = childCard.Damage;
+                }
+                if (childCard.Health.Value > card.Health.Value)
+                {
+                    card.Health = childCard.Health;
+                }
+                card.gainXP(childCard);
+                card.Damage.AddModifier(new StatModifier(1, StatModType.Flat));
+                card.Health.AddModifier(new StatModifier(1, StatModType.Flat));
+                return card;
+            }else if(childCard.promoteWithName == card.Name && card.promoteWithName == childCard.Name)
+            {
+                return Card.Create(card.promoteToName);
+            }else{
+                return card;
+            }
         }
         
     }
 
-    public void spawnRandomCard()
-    {
+    public virtual bool canPlace(Card card){
+        foreach(Transform child in this.transform)
+        {
+            //Check if there is a card
+            if(child.tag == "Card")
+            {
+                //If it can be combined return true
+                if((child.GetComponent<CardInteract>().card.Name == card.Name || (child.GetComponent<CardInteract>().card.promoteWithName == card.Name && child.GetComponent<CardInteract>().card.Name == card.promoteWithName)) && card.canGainXP && child.GetComponent<CardInteract>().card.canGainXP)
+                {
+                    return true;
+                }else{
+                    return false;
+                }
+            }
+        }
+        //Return true if there is no card
+        return true;
+    }
 
+    public virtual void spawnRandomCard()
+    {
+        foreach(Transform child in this.transform)
+        {
+            if(child.tag == "Card")
+            {
+                Destroy(child.gameObject);
+            }
+        }
+        Instantiate(cardObject, this.transform);
     }
 }
