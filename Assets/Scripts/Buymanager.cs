@@ -4,12 +4,18 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Buymanager : MonoBehaviour
 {
     public int gold = 0;
+    public int health = 10;
     [SerializeField]
     private BuySlot[] shopSlots = new BuySlot[5];
+    [SerializeField]
+    private CardSlot[] firstrowSlots = new CardSlot[3];
+    [SerializeField]
+    private CardSlot[] secondrowSlots = new CardSlot[3];
     public TMP_Text textGold;
     public TMP_Text textHealth;
     
@@ -22,11 +28,17 @@ public class Buymanager : MonoBehaviour
 
     public void enterCombat()
     {
-        foreach (CardSlot slot in shopSlots)
-        {
             Team currentTeam = new Team();
-            currentTeam.totalCards
-        }
+            for (int j = 0; j < 3; j++)
+            {
+                currentTeam.totalCards[0, j] = firstrowSlots[j].getCard();
+            }
+            for (int j = 0; j < 3; j++)
+            {
+                currentTeam.totalCards[1, j] = secondrowSlots[j].getCard();
+            }
+            CardData.currentTeam = currentTeam;
+            SceneManager.LoadScene("BattleMenu");
     }
 
     // Start is called before the first frame update
@@ -39,6 +51,7 @@ public class Buymanager : MonoBehaviour
     void Update()
     {
         textGold.text = "Gold: " + gold.ToString();
+        textHealth.text = "Health: " + health.ToString() + "/10";
     }
 
     public void respawnAll()

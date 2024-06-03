@@ -114,7 +114,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14239a4f9be0f9b42a51262e39d5780a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardObject: {fileID: 5252511153671951741, guid: 289c5e5e4d978d342a69c2f5f623106e, type: 3}
+  isBuyer: 0
+  cardCordinates: {x: 0, y: 0}
+  cardPrefab: {fileID: 5252511153671951741, guid: 289c5e5e4d978d342a69c2f5f623106e, type: 3}
   isFrozen: 0
   freezeImage: {fileID: 5190700612667294241}
 --- !u!1 &5190700612667294241

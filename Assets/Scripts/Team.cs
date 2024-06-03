@@ -40,5 +40,9 @@ public class Team
         id = guid.GetHashCode();
     }
 
+    public override string ToString()
+    {
+        return totalCards.ToString();
+    }
 
 }

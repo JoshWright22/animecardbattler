@@ -27,7 +27,7 @@ public abstract class Card
 
         switch (cardType)
         {
-           case CardType.None: return null;
+           case CardType.None: return new None();
            case CardType.ZeroTwo: return new ZeroTwo();
            case CardType.Ichigo: return new Ichigo();
            case CardType.Strelitzia: return new Strelitzia();
@@ -97,6 +97,22 @@ public abstract class Card
             return " None  0 0";
         }
         return " " + Name + " " + combatDamage.Value + " " + combatHealth.Value;
+    }
+
+}
+
+public class None: Card
+{
+    public override bool IsImplimented{  get { return true; } } 
+    public override CardType type{ get{ return CardType.None; } }
+    public override string Name { get { return ""; } }
+    public override string DisplayName{ get { return ""; } }
+    public override string Description { get { return ""; } }
+    public override string promoteWithName{  get { return ""; } }
+    public override CardType promoteToName{  get { return CardType.None; } }
+    public None()
+    {
+        canGainXP = false;
     }
 
 }

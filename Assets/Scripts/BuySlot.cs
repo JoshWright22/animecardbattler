@@ -30,7 +30,7 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler
                     Destroy(child.gameObject);
                 }
             }
-            Instantiate(cardObject, this.transform);
+            Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = Card.Create(Card.CardType.Random);
         }
     }
 

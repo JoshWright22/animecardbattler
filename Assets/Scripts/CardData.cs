@@ -5,5 +5,5 @@ using UnityEngine;
 public class CardData : MonoBehaviour
 {
     public static Team currentTeam;
-    public static Team currentEnemyTeam;
+    public static Team currentEnemyTeam = new Team("random");
 }

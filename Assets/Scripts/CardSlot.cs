@@ -9,7 +9,8 @@ public class CardSlot : MonoBehaviour, IDropHandler
     public bool isBuyer;
     public Vector2 cardCordinates;
     [SerializeField]
-    public GameObject cardObject;
+    public Card cardInSlot;
+    public GameObject cardPrefab;
     void Start() {
         if (isBuyer) {
             spawnRandomCard();
@@ -18,7 +19,15 @@ public class CardSlot : MonoBehaviour, IDropHandler
 
     public Card getCard()
     {
-        return cardObject.GetComponent<CardInteract>().card;
+        if (cardPrefab == null) {
+            return null;
+        }
+        return cardInSlot;
+    }
+
+    public void setCard(Card card)
+    {
+        cardInSlot = card;
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -102,6 +111,23 @@ public class CardSlot : MonoBehaviour, IDropHandler
                 Destroy(child.gameObject);
             }
         }
-        Instantiate(cardObject, this.transform);
+        Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = Card.Create(Card.CardType.Random);
+        
+    }
+
+    public virtual void spawnCard(Card card)
+    {
+        if(card == null)
+        {
+            return;
+        }
+        foreach(Transform child in this.transform)
+        {
+            if(child.tag == "Card")
+            {
+                Destroy(child.gameObject);
+            }
+        }
+        Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = card;
     }
 }

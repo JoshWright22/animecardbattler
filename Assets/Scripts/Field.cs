@@ -10,6 +10,7 @@ public class Field
     public Card[,] cardField = new Card[4, 3];
     public bool inCombat = false;
     public Card draggingCard;
+    public CombatSlot[,] slotField = new CombatSlot[4, 3];
     public override string ToString()
     {
         string outString = "";
@@ -19,7 +20,7 @@ public class Field
             {
                 if (cardField[i, j] != null)
                 {
-                    outString += "\t" + cardField[i, j] + "\t";
+                    outString += "\t" + cardField[i, j] + " " + cardField[i, j].combatDamage.Value + " " + cardField[i, j].combatHealth.Value + "\t";
                 }
                 else{
                     outString += "\t" + " None  0 0" + "\t";
@@ -34,6 +35,10 @@ public class Field
         cardField[loc.x, loc.y] = card;
         cardField[loc.x, loc.y].location = loc;
     }
+    public Card GetCard(Vector2Int loc)
+    {
+        return cardField[loc.x, loc.y];
+    }
     public void RemoveCard(Vector2Int loc)
     {
         cardField[loc.x, loc.y] = null;
@@ -47,22 +52,27 @@ public class Field
                 if (cardField[i, j] == null || cardField[i, j].combatHealth.Value <= 0)
                 {
                     cardField[i, j] = null;
+                    slotField[i, j].destroyCard();
                 }
             }
         }
-        Debug.Log(ToString());
+        
+        Debug.Log(this.ToString());
     }
 
     public void RowAttack(int row)
     {
         inCombat = true;
-        ParseEffects(cardField[0, row].location, cardField[0, row].onAttack(), 1);
-        ParseEffects(cardField[1, row].location, cardField[1, row].onAttack(), 1);
-        ParseEffects(cardField[2, row].location, cardField[2, row].onAttack(), -1);
-        ParseEffects(cardField[3, row].location, cardField[3, row].onAttack(), -1);
+        ParseEffects(cardField[0, row], 1);
+        RemoveDead();
+        ParseEffects(cardField[1, row], 1);
+        RemoveDead();
+        ParseEffects(cardField[2, row], -1);
+        RemoveDead();
+        ParseEffects(cardField[3, row], -1);
+        RemoveDead();
         Card attackerEnemy;
         Card attackerFriendly;
-        RemoveDead();
         if (cardField[1, row] != null)
         {
             attackerEnemy = cardField[1, row];
@@ -71,7 +81,7 @@ public class Field
         {
             if(cardField[0, row] == null)
             {
-                Debug.Log("No Cards in this row");
+                Debug.Log("No Cards in this row for enemies");
                 return;
             }
             attackerEnemy = cardField[0, row];
@@ -84,28 +94,38 @@ public class Field
         {
             if(cardField[3, row] == null)
             {
-                Debug.Log("No Cards in this row");
+                Debug.Log("No Cards in this row for allies");
                 return;
             }
             attackerFriendly = cardField[3, row];
         }
-        Effect damageFromFriendly = new Effect();
-        damageFromFriendly.direction = attackerEnemy.location - attackerFriendly.location;
-        damageFromFriendly.combatDamage = new StatModifier(attackerFriendly.combatDamage.Value * -1, StatModType.Flat);
+        Effect damageFromFriendly = new Effect
+        {
+            direction = attackerEnemy.location - attackerFriendly.location,
+            combatDamage = new StatModifier(attackerFriendly.combatDamage.Value * -1, StatModType.Flat)
+        };
         ApplyEffect(attackerFriendly.location, damageFromFriendly);
-        Effect damageFromEnemy = new Effect();
-        damageFromEnemy.direction =  attackerFriendly.location - attackerEnemy.location;
-        damageFromEnemy.combatDamage = new StatModifier(attackerEnemy.combatDamage.Value * -1, StatModType.Flat);
+        Effect damageFromEnemy = new Effect
+        {
+            direction = attackerFriendly.location - attackerEnemy.location,
+            combatDamage = new StatModifier(attackerEnemy.combatDamage.Value * -1, StatModType.Flat)
+        };
         ApplyEffect(attackerEnemy.location, damageFromEnemy);
         RemoveDead();
     }
 
-    public void ParseEffects(Vector2Int startingLocation, Effect[] effects, int mod)
+    public void ParseEffects(Card card, int mod)
     {
-        if(effects == null || startingLocation == null)
+        if (card == null)
         {
             return;
         }
+        if(card.onAttack() == null || card.location == null)
+        {
+            return;
+        }
+        Effect[] effects = card.onAttack();
+        Vector2Int startingLocation = card.location;
         foreach (var efct in effects)
         {
             efct.direction = new Vector2Int(efct.direction.x * mod, efct.direction.y * mod);

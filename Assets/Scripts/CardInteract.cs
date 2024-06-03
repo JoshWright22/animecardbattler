@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 using System.Xml.Serialization;
+using Unity.VisualScripting;
 
 public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
@@ -26,7 +27,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public Transform dropOnParent;
 
     private void Start() {
-        card = Card.Create(Card.CardType.Random);
         inCombat = false;
         inShop = true;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
@@ -71,10 +71,14 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
             this.inShop = false;
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
+            parentAfterDrag.GetComponent<CardSlot>().setCard(null);
+            dropOnParent.GetComponent<CardSlot>().setCard(card);
             transform.SetParent(dropOnParent);
-        }else if(!inShop && dropOnParent.tag == "CardSlot")
+        }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
+            parentAfterDrag.GetComponent<CardSlot>().setCard(null);
+            dropOnParent.GetComponent<CardSlot>().setCard(card);
             transform.SetParent(dropOnParent);
         }else
         {
