@@ -23,6 +23,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public TMP_Text textLevel;
     [SerializeField]
     private Buymanager buymanager;
+    [SerializeField]
+    private CardImageManager imageManager;
     [HideInInspector]
     public Transform dropOnParent;
 
@@ -30,6 +32,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         inCombat = false;
         inShop = true;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
+        imageManager = GameObject.FindGameObjectWithTag("CardImageManager").GetComponent<CardImageManager>();
     }
 
     private void Update() {
@@ -43,6 +46,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             textHealth.text = card.Health.Value.ToString();
             textDamage.text = card.Damage.Value.ToString();
         }
+        image.sprite = imageManager.GetCardSprite(card);
     }
 
     public void OnBeginDrag(PointerEventData eventData)

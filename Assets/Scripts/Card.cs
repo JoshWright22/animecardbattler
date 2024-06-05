@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Kryz.CharacterStats;
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 
@@ -10,7 +11,14 @@ using UnityEngine;
 
 public abstract class Card 
 {
-    public enum CardType{None, ZeroTwo, Ichigo, Strelitzia, Random}
+    public enum CardType{
+        Random,
+        None, 
+        ZeroTwo, 
+        Ichigo, 
+        Strelitzia, 
+        TutorialGirl
+    }
     
     public static Card Create(CardType  cardType)
     {
@@ -31,6 +39,7 @@ public abstract class Card
            case CardType.ZeroTwo: return new ZeroTwo();
            case CardType.Ichigo: return new Ichigo();
            case CardType.Strelitzia: return new Strelitzia();
+           case CardType.TutorialGirl: return new TutorialGirl();
            default: throw new ArgumentOutOfRangeException();
         }
     }
@@ -39,6 +48,7 @@ public abstract class Card
     public abstract string Name{ get; }
     public abstract string DisplayName{ get; }
     public abstract string Description{ get; }
+    //public abstract int imageNumber{ get; }
     public CharacterStat Damage { get; set; }
     public CharacterStat Health { get; set; }
     public CharacterStat combatDamage { get; set; }
@@ -109,6 +119,7 @@ public class None: Card
     public override string DisplayName{ get { return ""; } }
     public override string Description { get { return ""; } }
     public override string promoteWithName{  get { return ""; } }
+    //public override int imageNumber{ get { return 0; } }
     public override CardType promoteToName{  get { return CardType.None; } }
     public None()
     {
@@ -144,6 +155,25 @@ public class ZeroTwo : Card
             combatDamage = new StatModifier(-5, StatModType.Flat)
         };
         return effects;
+    }
+}
+
+public class TutorialGirl : Card
+{
+    public override bool IsImplimented{  get { return true; } } 
+    public override CardType type{ get{ return CardType.TutorialGirl; } }
+    public override string Name { get { return "Tutorial Girl"; } }
+    public override string DisplayName{ get { return "Tutorial Girl"; } }
+    public override string Description { get { return "TODO:TEMP"; } }
+    public override string promoteWithName{  get { return "None"; } }
+    public override CardType promoteToName{  get { return CardType.None; } }
+    public TutorialGirl()
+    {
+        canGainXP = true;
+        this.Damage = new CharacterStat(1);
+        this.Health = new CharacterStat(1);
+        this.combatDamage = this.Damage;
+        this.combatHealth = this.Health;
     }
 }
 

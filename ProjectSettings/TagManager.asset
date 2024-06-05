@@ -9,6 +9,7 @@ TagManager:
   - BuySlot
   - BuyManager
   - Card
+  - CardImageManager
   layers:
   - Default
   - TransparentFX

@@ -169,8 +169,14 @@ public class Field
             {
                 cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHeal);
             }
-            // cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
-            // cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
+            if (effect.combatDamageBuff != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
+            }
+            if (effect.combatHealthBuff != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
+            }
             // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
             // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
         }else
