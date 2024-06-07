@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler
+public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public bool isFrozen;
     public GameObject freezeImage;
     void Start() {
-        spawnRandomCard();
+        //spawnRandomCard();
     }
 
     private void Update() {

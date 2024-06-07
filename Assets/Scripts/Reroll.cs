@@ -3,13 +3,30 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine;
 
-public class Reroll : MonoBehaviour, IPointerDownHandler
+public class Reroll : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField]
     private Buymanager buyer;
+    public GameObject highlightPrefab;
 
     public void OnPointerDown (PointerEventData eventData) 
 	{
 		buyer.respawnAll();
 	}
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        Instantiate(highlightPrefab, this.transform);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        foreach(Transform child in this.transform)
+        {
+            if(child.tag == "Highlight")
+            {
+                Destroy(child.gameObject);
+            }
+        }
+    }
 }

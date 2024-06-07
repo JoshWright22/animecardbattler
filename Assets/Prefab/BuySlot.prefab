@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4016167779168563985}
   - component: {fileID: 1708651997133899207}
   - component: {fileID: 1179565869668908873}
-  - component: {fileID: 4827859342659903264}
   - component: {fileID: 5606515193833713807}
   m_Layer: 5
   m_Name: BuySlot
@@ -68,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -78,30 +77,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4827859342659903264
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 550415387069605654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 0
-  m_StartCorner: 0
-  m_StartAxis: 0
-  m_CellSize: {x: 200, y: 200}
-  m_Spacing: {x: 0, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
 --- !u!114 &5606515193833713807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,6 +92,7 @@ MonoBehaviour:
   isBuyer: 0
   cardCordinates: {x: 0, y: 0}
   cardPrefab: {fileID: 5252511153671951741, guid: 289c5e5e4d978d342a69c2f5f623106e, type: 3}
+  highlightPrefab: {fileID: 3797813144109525530, guid: aab95f5fc147eb9458cc7d788472ac97, type: 3}
   isFrozen: 0
   freezeImage: {fileID: 5190700612667294241}
 --- !u!1 &5190700612667294241

@@ -9,6 +9,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 {
     [SerializeField]
     private Image image;
+    [SerializeField]
+    private GameObject imageObject;
     [HideInInspector]
     public Transform parentAfterDrag;
     [HideInInspector]
@@ -27,12 +29,14 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     private CardImageManager imageManager;
     [HideInInspector]
     public Transform dropOnParent;
+    public RectTransform cardRect;
 
     private void Start() {
         inCombat = false;
         inShop = true;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
         imageManager = GameObject.FindGameObjectWithTag("CardImageManager").GetComponent<CardImageManager>();
+        imageObject.transform.localScale = new Vector3(Mathf.Sign( Random.Range (-1f,1f) ), 1, 1);
     }
 
     private void Update() {
@@ -89,7 +93,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             transform.SetParent(parentAfterDrag);
         }
         
-        
+        cardRect.anchoredPosition = Vector3.zero;
+        cardRect.sizeDelta = Vector2.zero;
         image.raycastTarget = true;
     }
 

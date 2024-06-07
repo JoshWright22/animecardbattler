@@ -22,8 +22,8 @@ public class Buymanager : MonoBehaviour
     // public TMP_Text textDamage;
     void newRound()
     {
-        gold += 10;
-        
+        gold += 11;
+        respawnAll();
     }
 
     public void enterCombat()

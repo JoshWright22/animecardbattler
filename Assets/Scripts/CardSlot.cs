@@ -4,13 +4,15 @@ using Kryz.CharacterStats;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class CardSlot : MonoBehaviour, IDropHandler
+public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public bool isBuyer;
     public Vector2 cardCordinates;
     [SerializeField]
     public Card cardInSlot;
     public GameObject cardPrefab;
+    public GameObject highlightPrefab;
+    
     void Start() {
         if (isBuyer) {
             spawnRandomCard();
@@ -129,5 +131,21 @@ public class CardSlot : MonoBehaviour, IDropHandler
             }
         }
         Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = card;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        Instantiate(highlightPrefab, this.transform);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        foreach(Transform child in this.transform)
+        {
+            if(child.tag == "Highlight")
+            {
+                Destroy(child.gameObject);
+            }
+        }
     }
 }
