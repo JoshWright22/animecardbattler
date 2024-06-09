@@ -11,6 +11,8 @@ TagManager:
   - Card
   - CardImageManager
   - Highlight
+  - popup
+  - PopupParent
   layers:
   - Default
   - TransparentFX

@@ -12,11 +12,10 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     public Card cardInSlot;
     public GameObject cardPrefab;
     public GameObject highlightPrefab;
+    public GameObject tempCard;
     
     void Start() {
-        if (isBuyer) {
-            spawnRandomCard();
-        }
+        spawnRandomCard();
     }
 
     public Card getCard()
@@ -54,30 +53,20 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
         if(thereisNoCard || childCard == null){
             return card;
         }else{
-            foreach(Transform child in this.transform)
-            {
-                if(child.tag == "Card")
-                {
-                    Destroy(child.gameObject);
-                }
-            }
             if(card.Name == childCard.Name)
             {
-                if (childCard.Damage.Value > card.Damage.Value)
+                if (childCard.Damage.Value < card.Damage.Value)
                 {
-                    card.Damage = childCard.Damage;
+                    childCard.Damage = card.Damage;
                 }
-                if (childCard.Health.Value > card.Health.Value)
+                if (childCard.Health.Value < card.Health.Value)
                 {
-                    card.Health = childCard.Health;
+                    childCard.Health = card.Health;
                 }
-                card.gainXP(childCard);
-                card.Damage.AddModifier(new StatModifier(1, StatModType.Flat));
-                card.Health.AddModifier(new StatModifier(1, StatModType.Flat));
-                return card;
-            }else if(childCard.promoteWithName == card.Name && card.promoteWithName == childCard.Name)
-            {
-                return Card.Create(card.promoteToName);
+                childCard.gainXP(card);
+                childCard.Damage.AddModifier(new StatModifier(1, StatModType.Flat));
+                childCard.Health.AddModifier(new StatModifier(1, StatModType.Flat));
+                return childCard;
             }else{
                 return card;
             }
@@ -92,7 +81,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
             if(child.tag == "Card")
             {
                 //If it can be combined return true
-                if((child.GetComponent<CardInteract>().card.Name == card.Name || (child.GetComponent<CardInteract>().card.promoteWithName == card.Name && child.GetComponent<CardInteract>().card.Name == card.promoteWithName)) && card.canGainXP && child.GetComponent<CardInteract>().card.canGainXP)
+                if((child.GetComponent<CardInteract>().card.Name == card.Name) && card.canGainXP && child.GetComponent<CardInteract>().card.canGainXP)
                 {
                     return true;
                 }else{
@@ -113,7 +102,9 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 Destroy(child.gameObject);
             }
         }
-        Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = Card.Create(Card.CardType.Random);
+        tempCard = Instantiate(cardPrefab, this.transform);
+        tempCard.GetComponent<CardInteract>().card = Card.Create(Card.CardType.Random);
+        tempCard.GetComponent<CardInteract>().inShop = false;
         
     }
 

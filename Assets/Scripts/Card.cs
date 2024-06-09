@@ -163,7 +163,7 @@ public class TutorialGirl : Card
     public override bool IsImplimented{  get { return true; } } 
     public override CardType type{ get{ return CardType.TutorialGirl; } }
     public override string Name { get { return "Tutorial Girl"; } }
-    public override string DisplayName{ get { return "Tutorial Girl"; } }
+    public override string DisplayName{ get { return "Tutorial Chan"; } }
     public override string Description { get { return "TODO:TEMP"; } }
     public override string promoteWithName{  get { return "None"; } }
     public override CardType promoteToName{  get { return CardType.None; } }

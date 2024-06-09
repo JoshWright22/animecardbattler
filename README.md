@@ -9,3 +9,21 @@ All lines slide in then characters appear within them
 When one of the lanes only has one character in it that character acts from both slots
 ?Highlights the slots when hovered over?
 ?speed up animations?
+
+Todo:
+Buy menu UI functional with dev cards and animations
+All card and ui animations
+Video 1
+Combat Ui functional 
+Combat functionality
+combat animations
+Video 2
+Online and basic playable
+Video 3
+transition animations and background details
+additional cards and brainstorming card effects
+implementing weird triggers and effects
+balancing
+Video 4
+EA release?
+Video 5?

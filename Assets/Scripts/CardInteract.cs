@@ -5,7 +5,7 @@ using TMPro;
 using System.Xml.Serialization;
 using Unity.VisualScripting;
 
-public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
+public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField]
     private Image image;
@@ -30,32 +30,28 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     [HideInInspector]
     public Transform dropOnParent;
     public RectTransform cardRect;
+    [SerializeField]
+    private GameObject popupPrefab;
+    private GameObject currentPopup;
+    private GameObject popupParent;
+    public bool beingHeld = false;
 
     private void Start() {
         inCombat = false;
-        inShop = true;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
         imageManager = GameObject.FindGameObjectWithTag("CardImageManager").GetComponent<CardImageManager>();
         imageObject.transform.localScale = new Vector3(Mathf.Sign( Random.Range (-1f,1f) ), 1, 1);
+        popupParent = GameObject.FindGameObjectWithTag("PopupParent");
     }
 
     private void Update() {
-        textName.text = card.Name;
-        textLevel.text = card.level.ToString();
-        textExperience.text = (card.experience - 1).ToString() + "/2";
-        if (inCombat) {
-            textDamage.text = card.combatDamage.Value.ToString();
-            textHealth.text = card.combatHealth.Value.ToString();
-        }else{
-            textHealth.text = card.Health.Value.ToString();
-            textDamage.text = card.Damage.Value.ToString();
-        }
         image.sprite = imageManager.GetCardSprite(card);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
         //cardManager.pickup(card.location);
+        beingHeld = true;
         parentAfterDrag = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
@@ -65,6 +61,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public void OnDrag(PointerEventData eventData)
     {
         transform.position = Input.mousePosition;
+        beingHeld = true;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -75,13 +72,26 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         }
         else if(inShop && dropOnParent.tag == "CardSlot" && buymanager.gold >= this.card.price && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
+            Debug.Log(inShop);
             buymanager.buy(this.card);
             parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
             this.inShop = false;
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
             parentAfterDrag.GetComponent<CardSlot>().setCard(null);
-            dropOnParent.GetComponent<CardSlot>().setCard(card);
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null)
+            {
+                dropOnParent.GetComponent<CardSlot>().setCard(card);
+                cardRect.anchoredPosition = Vector3.zero;
+                cardRect.sizeDelta = Vector2.zero;
+                image.raycastTarget = true;
+                beingHeld = false;
+                Destroy(this.gameObject);
+            }else
+            {
+                dropOnParent.GetComponent<CardSlot>().setCard(card);
+            }
             transform.SetParent(dropOnParent);
+            
         }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
@@ -96,9 +106,34 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         cardRect.anchoredPosition = Vector3.zero;
         cardRect.sizeDelta = Vector2.zero;
         image.raycastTarget = true;
+        beingHeld = false;
     }
 
     public void AssignCard(Card cardInput){
         card = cardInput;
     }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if(beingHeld)
+        {
+            return;
+        }else
+        {
+            currentPopup = Instantiate(popupPrefab, this.gameObject.transform);
+            currentPopup.GetComponent<ManagePopup>().Create(card, this.gameObject.transform.parent.gameObject.GetComponent<RectTransform>().sizeDelta.x, 0, inCombat);
+            currentPopup.transform.SetParent(popupParent.transform);
+        }
+        
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        Destroy(currentPopup);
+    }
 }
+
+    
+    
+
+    

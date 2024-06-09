@@ -67,8 +67,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 1d06b4d8263812d46878c9a06ba87f94, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -93,6 +93,7 @@ MonoBehaviour:
   cardCordinates: {x: 0, y: 0}
   cardPrefab: {fileID: 5252511153671951741, guid: 289c5e5e4d978d342a69c2f5f623106e, type: 3}
   highlightPrefab: {fileID: 3797813144109525530, guid: aab95f5fc147eb9458cc7d788472ac97, type: 3}
+  tempCard: {fileID: 0}
   isFrozen: 0
   freezeImage: {fileID: 5190700612667294241}
 --- !u!1 &5190700612667294241
