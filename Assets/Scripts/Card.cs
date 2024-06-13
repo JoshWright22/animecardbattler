@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Kryz.CharacterStats;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +55,7 @@ public abstract class Card
     public CharacterStat combatDamage { get; set; }
     public CharacterStat combatHealth { get; set;}
     public Vector2Int location;
-    public int level = 1;
+    public int level = 0;
     public int experience = 1;
     public bool canGainXP = false;
     public virtual int price{  get { return 3; } }
@@ -66,12 +67,17 @@ public abstract class Card
         {
             return;
         }
-        experience += card.experience;
-        level = (int)Math.Floor((experience / 3.0) + 1);
-        if(level >= 3)
+        experience += card.experience + (card.level * 3) + (level * 3);
+        level = 0;
+        while(experience >= 3)
         {
-            level = 3;
-            experience = (level - 1) * 3;
+            experience -= 3;
+            level += 1;
+        }
+        if(level >= 2)
+        {
+            level = 2;
+            experience = 3;
             canGainXP = false;
         }
     }

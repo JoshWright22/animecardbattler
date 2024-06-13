@@ -10,21 +10,36 @@ public class ManagePopup : MonoBehaviour
     private RectTransform popupRect;
     [SerializeField]
     private float sizeMultiplyer;
-    private int slotID;
     public TMP_Text textName;
     public TMP_Text textHealth;
     public TMP_Text textDamage;
     public TMP_Text textExperience;
     public TMP_Text textLevel;
     public bool inCombat;
+    private Vector2 anchorMin;
+    private Vector2 anchorMax;
+    private Vector2 pivot;
 
-    public void Create(Card c, float multi, int id, bool ic)
+    private Vector2 position;
+
+    public void Create(Card c, bool ic, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 position)
     {
+        this.position = position;
+        this.pivot = pivot;
+        this.anchorMin = anchorMin;
+        this.anchorMax = anchorMax;
         card = c;
-        slotID = id;
         inCombat = ic;
     }
 
+    void Start()
+    {
+        //popupRect.anchorMin = anchorMin;
+        //popupRect.anchorMax = anchorMax;
+        //popupRect.pivot = pivot;
+        popupRect.anchoredPosition += position;
+    }
+    
     // Update is called once per frame
     void Update()
     {

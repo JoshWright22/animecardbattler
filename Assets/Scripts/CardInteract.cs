@@ -5,7 +5,7 @@ using TMPro;
 using System.Xml.Serialization;
 using Unity.VisualScripting;
 
-public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler, IPointerEnterHandler, IPointerExitHandler
+public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
     [SerializeField]
     private Image image;
@@ -35,7 +35,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     private GameObject currentPopup;
     private GameObject popupParent;
     public bool beingHeld = false;
-
+    public Animator cardAnim;
     private void Start() {
         inCombat = false;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
@@ -44,8 +44,18 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         popupParent = GameObject.FindGameObjectWithTag("PopupParent");
     }
 
+    private void OnEnable()
+    {
+        this.cardAnim.SetTrigger("Open");
+    }
+
     private void Update() {
         image.sprite = imageManager.GetCardSprite(card);
+        if(transform.parent.GetComponent<CloseCard>() != null) 
+        {
+            this.transform.parent.GetComponent<CloseCard>().cardAnim = cardAnim;
+        }
+        
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -56,6 +66,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         image.raycastTarget = false;
+        this.DestoryPopup();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -68,16 +79,26 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     {
         if (dropOnParent == null)
         {
+            //If it drop on anything reset parent
             transform.SetParent(parentAfterDrag);
         }
         else if(inShop && dropOnParent.tag == "CardSlot" && buymanager.gold >= this.card.price && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
-            Debug.Log(inShop);
+            //Buy cards from shop
+            Debug.Log(this.card + " was taken out of shop");
             buymanager.buy(this.card);
+            this.GetComponent<CardAnimationHandler>().InvertCard(false);
+            this.GetComponent<CardAnimationHandler>().UnfreezeCard();
             parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
             this.inShop = false;
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3)
+            {
+                Debug.Log("BoundingSphere");
+                buymanager.Bonus();
+            }
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
             parentAfterDrag.GetComponent<CardSlot>().setCard(null);
+            //Combine if dropped on a valid card
             if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null)
             {
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
@@ -85,21 +106,72 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
                 cardRect.sizeDelta = Vector2.zero;
                 image.raycastTarget = true;
                 beingHeld = false;
+                Debug.Log(this.card + " was combined with and will be destoryed");
                 Destroy(this.gameObject);
             }else
             {
+                Debug.Log(this.card + " was not combined");
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
             }
             transform.SetParent(dropOnParent);
             
         }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
+            //Move cards that aren't in shop
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3)
+            {
+                Debug.Log("U");
+                buymanager.Bonus();
+            }
             card = dropOnParent.GetComponent<CardSlot>().CombineCards(card);
             parentAfterDrag.GetComponent<CardSlot>().setCard(null);
-            dropOnParent.GetComponent<CardSlot>().setCard(card);
+            //Combine if dropped on a valid card
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null)
+            {
+                dropOnParent.GetComponent<CardSlot>().setCard(card);
+                cardRect.anchoredPosition = Vector3.zero;
+                cardRect.sizeDelta = Vector2.zero;
+                image.raycastTarget = true;
+                beingHeld = false;
+                Debug.Log(this.card + " was combined with and will be destoryed");
+                Destroy(this.gameObject);
+            }else
+            {
+                Debug.Log(this.card + " was not combined");
+                dropOnParent.GetComponent<CardSlot>().setCard(card);
+            }
             transform.SetParent(dropOnParent);
+        }else if(inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().cardInSlot != null && !dropOnParent.GetComponent<CardSlot>().isOpen)
+        {
+            //Buy from shop and open a new panel
+            Debug.Log(this.card + " was taken out of shop");
+            buymanager.buy(this.card);
+            this.GetComponent<CardAnimationHandler>().InvertCard(false);
+            this.GetComponent<CardAnimationHandler>().UnfreezeCard();
+            parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
+            this.inShop = false;
+            if (dropOnParent.gameObject.name == "CardSlot"){
+                buymanager.OpenLane(card, 1);
+                dropOnParent.GetComponent<CardSlot>().isOpen = true;
+                Destroy(this.gameObject);
+            }else if(dropOnParent.gameObject.name == "CardSlot (1)"){
+                buymanager.OpenLane(card, 2);
+                dropOnParent.GetComponent<CardSlot>().isOpen = true;
+                Destroy(this.gameObject);
+            }else if(dropOnParent.gameObject.name == "CardSlot (2)"){
+                buymanager.OpenLane(card, 3);
+                dropOnParent.GetComponent<CardSlot>().isOpen = true;
+                Destroy(this.gameObject);
+            }else{
+                transform.SetParent(parentAfterDrag);
+            }   
+        }else if(!inShop && dropOnParent.tag == "CardSlot")
+        {
+            //Move from cardslot and open a new panel
+            transform.SetParent(parentAfterDrag);
         }else
         {
+            //Otherwise reset parent
             transform.SetParent(parentAfterDrag);
         }
         
@@ -113,7 +185,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         card = cardInput;
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    public void CreatePopup()
     {
         if(beingHeld)
         {
@@ -121,16 +193,18 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         }else
         {
             currentPopup = Instantiate(popupPrefab, this.gameObject.transform);
-            currentPopup.GetComponent<ManagePopup>().Create(card, this.gameObject.transform.parent.gameObject.GetComponent<RectTransform>().sizeDelta.x, 0, inCombat);
-            currentPopup.transform.SetParent(popupParent.transform);
+            currentPopup.GetComponent<ManagePopup>().Create(card, inCombat, this.gameObject.transform.parent.GetComponent<CardSlot>().anchorMin, this.gameObject.transform.parent.GetComponent<CardSlot>().anchorMax, this.gameObject.transform.parent.GetComponent<CardSlot>().pivot, this.gameObject.transform.parent.GetComponent<CardSlot>().popupPosition);
+            currentPopup.transform.SetParent(transform.root);
+            currentPopup.transform.transform.SetAsLastSibling();
+
         }
-        
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public void DestoryPopup()
     {
         Destroy(currentPopup);
     }
+
 }
 
     

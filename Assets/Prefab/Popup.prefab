@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7327682421015259428}
   - component: {fileID: 1439596053899862915}
   - component: {fileID: 8862671351464123991}
+  - component: {fileID: 1771056394994016676}
   m_Layer: 5
   m_Name: Popup
   m_TagString: popup
@@ -32,17 +33,12 @@ RectTransform:
   m_Children:
   - {fileID: 8944276304102529913}
   - {fileID: 331826873303254440}
-  - {fileID: 2832459116195018665}
-  - {fileID: 2882130040496826613}
-  - {fileID: 7223035520703621023}
-  - {fileID: 734708293148738894}
-  - {fileID: 8654995783463249383}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 563.8618, y: 383.2013}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1439596053899862915
 CanvasRenderer:
@@ -72,6 +68,27 @@ MonoBehaviour:
   textExperience: {fileID: 2091818221968377612}
   textLevel: {fileID: 3945531507833714850}
   inCombat: 0
+--- !u!95 &1771056394994016676
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513662095625287138}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bf9c8b8cdf64d9845bb73eb5a7fb0a4c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2535482176800708856
 GameObject:
   m_ObjectHideFlags: 0
@@ -102,12 +119,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7327682421015259428}
+  m_Father: {fileID: 331826873303254440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.182983, y: 12.27478}
-  m_SizeDelta: {x: -941.0668, y: 703.7546}
+  m_AnchoredPosition: {x: -1.3757019, y: 5.0903015}
+  m_SizeDelta: {x: -219.98, y: 156.8331}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3532293154846341800
 CanvasRenderer:
@@ -137,9 +154,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '0
-
-'
+  m_text: Gamer Chan
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -166,8 +181,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -238,12 +253,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7327682421015259428}
+  m_Father: {fileID: 331826873303254440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.182983, y: 12.27478}
-  m_SizeDelta: {x: -941.0669, y: 703.7546}
+  m_AnchoredPosition: {x: -1.3757019, y: 5.0903015}
+  m_SizeDelta: {x: -219.98, y: 156.8331}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7584783007679652714
 CanvasRenderer:
@@ -273,7 +288,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0
+  m_text: 10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -300,8 +315,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -371,7 +386,12 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2832459116195018665}
+  - {fileID: 2882130040496826613}
+  - {fileID: 7223035520703621023}
+  - {fileID: 734708293148738894}
+  - {fileID: 8654995783463249383}
   m_Father: {fileID: 7327682421015259428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -451,8 +471,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00012207031, y: 10.229004}
-  m_SizeDelta: {x: -81.832, y: -69.5545}
+  m_AnchoredPosition: {x: -0.7206116, y: 3.580902}
+  m_SizeDelta: {x: -21.5297, y: -24.3674}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7992731096646804307
 CanvasRenderer:
@@ -522,12 +542,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7327682421015259428}
+  m_Father: {fileID: 331826873303254440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.182983, y: 12.27478}
-  m_SizeDelta: {x: -941.0669, y: 703.7546}
+  m_AnchoredPosition: {x: -1.3757019, y: 5.0903015}
+  m_SizeDelta: {x: -219.98, y: 156.8331}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8615843844875119694
 CanvasRenderer:
@@ -584,8 +604,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -656,12 +676,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7327682421015259428}
+  m_Father: {fileID: 331826873303254440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.182983, y: 12.27478}
-  m_SizeDelta: {x: -941.0669, y: 703.7546}
+  m_AnchoredPosition: {x: -1.3757019, y: 5.0903015}
+  m_SizeDelta: {x: -219.98, y: 156.8331}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1521460080632522665
 CanvasRenderer:
@@ -691,9 +711,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '0
-
-'
+  m_text: 10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -720,8 +738,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -792,12 +810,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7327682421015259428}
+  m_Father: {fileID: 331826873303254440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.182983, y: 12.27478}
-  m_SizeDelta: {x: -941.0669, y: 703.7546}
+  m_AnchoredPosition: {x: -1.3757019, y: 5.0903015}
+  m_SizeDelta: {x: -219.98, y: 156.8331}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5647226866420303727
 CanvasRenderer:
@@ -854,8 +872,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

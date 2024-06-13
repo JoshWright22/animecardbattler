@@ -10,9 +10,16 @@ When one of the lanes only has one character in it that character acts from both
 ?Highlights the slots when hovered over?
 ?speed up animations?
 
-Todo:
-Buy menu UI functional with dev cards and animations
-All card and ui animations
+Todo: 
+BUY MENU:
+Attack and health values
+Card Animations
+Card Popup Descriptions
+
+
+Round/Gold/Health Values and display
+Play and reroll button visuals
+trash!!!!
 Video 1
 Combat Ui functional 
 Combat functionality

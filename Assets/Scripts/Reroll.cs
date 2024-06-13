@@ -11,7 +11,11 @@ public class Reroll : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, 
 
     public void OnPointerDown (PointerEventData eventData) 
 	{
-		buyer.respawnAll();
+		if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            buyer.respawnAll();
+        }
+        
 	}
 
     public void OnPointerEnter(PointerEventData eventData)
