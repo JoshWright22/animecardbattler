@@ -8,6 +8,7 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
 {
     public bool isFrozen;
     public GameObject freezeImage;
+    public GameObject[] stars;
     void OnEnable() {
         if(isBuyer)
         {
@@ -27,6 +28,19 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
     }
 
     private void Update() {
+        if (this.cardInSlot != null)
+        {
+            for (int i = 0; i < this.cardInSlot.Rank; i++)
+            {
+                stars[i].GetComponent<DisplayNumber>().star = false;
+            }
+        }else{
+            for (int i = 0; i < stars.Length; i++)
+            {
+                stars[i].GetComponent<DisplayNumber>().star = true;
+            }
+        }
+
         if (attackPopup != null && healthPopup != null) {
             if((mouseonthis || attackPopup.GetComponent<DisplayNumber>().highlight || healthPopup.GetComponent<DisplayNumber>().highlight) && !highlightisenabled)
             {
@@ -143,6 +157,7 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
             tempCard.GetComponent<CardInteract>().card = Card.Create(Card.CardType.Random);
             tempCard.GetComponent<CardInteract>().inShop = true;
             this.cardInSlot = tempCard.GetComponent<CardInteract>().card;
+            
         }
     }
 

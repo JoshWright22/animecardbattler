@@ -49,6 +49,7 @@ public abstract class Card
     public abstract string Name{ get; }
     public abstract string DisplayName{ get; }
     public abstract string Description{ get; }
+    public abstract int Rank{ get; }
     //public abstract int imageNumber{ get; }
     public CharacterStat Damage { get; set; }
     public CharacterStat Health { get; set; }
@@ -124,6 +125,7 @@ public class None: Card
     public override string Name { get { return ""; } }
     public override string DisplayName{ get { return ""; } }
     public override string Description { get { return ""; } }
+    public override int Rank { get { return 0; } }
     public override string promoteWithName{  get { return ""; } }
     //public override int imageNumber{ get { return 0; } }
     public override CardType promoteToName{  get { return CardType.None; } }
@@ -142,6 +144,7 @@ public class ZeroTwo : Card
     public override string DisplayName{ get { return "Two Zero"; } }
     public override string Description { get { return "TODO:TEMP"; } }
     public override string promoteWithName{  get { return "None"; } }
+    public override int Rank { get { return 1; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     public ZeroTwo()
     {
@@ -172,6 +175,7 @@ public class TutorialGirl : Card
     public override string DisplayName{ get { return "Tutorial Chan"; } }
     public override string Description { get { return "TODO:TEMP"; } }
     public override string promoteWithName{  get { return "None"; } }
+    public override int Rank { get { return 1; } }
     public override CardType promoteToName{  get { return CardType.None; } }
     public TutorialGirl()
     {
@@ -191,6 +195,7 @@ public class Ichigo : Card
     public override string DisplayName{ get { return "Ogichi"; } }
     public override string Description { get { return "TODO:TEMP"; } }
     public override string promoteWithName{  get { return "None"; } }
+    public override int Rank { get { return 2; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
     
     public Ichigo()
@@ -211,6 +216,7 @@ public class Strelitzia: Card
     public override string DisplayName{ get { return "Sterlizzi"; } }
     public override string Description { get { return ""; } }
     public override string promoteWithName{  get { return "None"; } }
+    public override int Rank { get { return 0; } }
     public override CardType promoteToName{  get { return CardType.None; } }
     
     public Strelitzia()

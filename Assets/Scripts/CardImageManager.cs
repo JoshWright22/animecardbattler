@@ -7,6 +7,7 @@ public class CardImageManager : MonoBehaviour
     [SerializeField] private Sprite[] cardSprites;
     public Sprite GetCardSprite(Card card)
     {
+        Debug.Log(this.gameObject.name);
         switch (card.type)
         {
            case Card.CardType.None: return cardSprites[0];
@@ -16,5 +17,6 @@ public class CardImageManager : MonoBehaviour
            case Card.CardType.TutorialGirl: return cardSprites[4];
            default: return cardSprites[0];
         }
+        
     }
 }

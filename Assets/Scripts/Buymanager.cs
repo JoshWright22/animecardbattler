@@ -10,6 +10,7 @@ public class Buymanager : MonoBehaviour
 {
     public int gold;
     public int health = 10;
+    public int round = 0;
     [SerializeField]
     private BuySlot[] shopSlots = new BuySlot[5];
     [SerializeField]
@@ -22,12 +23,14 @@ public class Buymanager : MonoBehaviour
     private CardSlot bonusSlotTwo;
     public TMP_Text textGold;
     public TMP_Text textHealth;
+    public TMP_Text textRound;
     [SerializeField]
     private Animator canvasAnim;
 
     void newRound()
     {
         gold += 11;
+        round++;
         respawnAll();
     }
 
@@ -81,6 +84,53 @@ public class Buymanager : MonoBehaviour
             SceneManager.LoadScene("BattleMenu");
     }
 
+    public void CloseLanes()
+    {
+        if ((firstrowSlots[0].cardInSlot == null || secondrowSlots[0].cardInSlot == null) && canvasAnim.GetBool("Lane1Open"))
+        {
+            if (firstrowSlots[0].cardInSlot == null && secondrowSlots[0].cardInSlot != null)
+            {
+                firstrowSlots[0].spawnCard(secondrowSlots[0].cardInSlot);
+                secondrowSlots[0].despawnCard();
+                canvasAnim.SetTrigger("CloseLane1");
+                canvasAnim.SetBool("Lane1Open", false);
+            }else if(secondrowSlots[0].cardInSlot == null && firstrowSlots[0].cardInSlot != null)
+            {
+                canvasAnim.SetTrigger("CloseLane1");
+                canvasAnim.SetBool("Lane1Open", false);
+            }
+        }
+        if ((firstrowSlots[1].cardInSlot == null || secondrowSlots[1].cardInSlot == null) && canvasAnim.GetBool("Lane2Open"))
+        {
+            if (firstrowSlots[1].cardInSlot == null && secondrowSlots[1].cardInSlot != null)
+            {
+                firstrowSlots[1].spawnCard(secondrowSlots[1].cardInSlot);
+                secondrowSlots[1].despawnCard();
+                canvasAnim.SetTrigger("CloseLane2");
+                canvasAnim.SetBool("Lane2Open", false);
+            }else if(secondrowSlots[1].cardInSlot == null && firstrowSlots[1].cardInSlot != null)
+            {
+                canvasAnim.SetTrigger("CloseLane2");
+                canvasAnim.SetBool("Lane2Open", false);
+            }
+        }
+        if ((firstrowSlots[2].cardInSlot == null || secondrowSlots[2].cardInSlot == null) && canvasAnim.GetBool("Lane3Open"))
+        {
+            if (firstrowSlots[2].cardInSlot == null && secondrowSlots[2].cardInSlot != null)
+            {
+                firstrowSlots[2].spawnCard(secondrowSlots[2].cardInSlot);
+                secondrowSlots[2].despawnCard();
+                canvasAnim.SetTrigger("CloseLane3");
+                canvasAnim.SetBool("Lane3Open", false);
+            }else if(secondrowSlots[2].cardInSlot == null && firstrowSlots[1].cardInSlot != null)
+            {
+                canvasAnim.SetTrigger("CloseLane3");
+                canvasAnim.SetBool("Lane3Open", false);
+            }
+        }
+        
+    }
+
     public void OpenLane(Card c, int i)
     {
         if (i == 1){
@@ -121,6 +171,8 @@ public class Buymanager : MonoBehaviour
     {
         textGold.text = "Gold: " + gold.ToString();
         textHealth.text = "Health: " + health.ToString() + "/10";
+        textRound.text = "Round: " + round.ToString();
+        CloseLanes();
     }
 
     public void respawnAll()

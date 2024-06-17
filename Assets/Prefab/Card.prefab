@@ -167,7 +167,6 @@ MonoBehaviour:
   textExperience: {fileID: 0}
   textLevel: {fileID: 0}
   buymanager: {fileID: 0}
-  imageManager: {fileID: 0}
   dropOnParent: {fileID: 0}
   cardRect: {fileID: 7020348317624925469}
   popupPrefab: {fileID: 513662095625287138, guid: 7be0fe2c176315c49b4121af23dbd3f8, type: 3}
@@ -186,8 +185,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardAnim: {fileID: 1633760014579681774}
+  animController: {fileID: 0}
   invTexture: {fileID: 2100000, guid: cbc9402b2c3e54946a1cc46c96b983a8, type: 2}
   cardImage: {fileID: 8117690587569602438}
+  cardInteract: {fileID: 8141025792807022172}
 --- !u!1 &6225969939782470933
 GameObject:
   m_ObjectHideFlags: 0

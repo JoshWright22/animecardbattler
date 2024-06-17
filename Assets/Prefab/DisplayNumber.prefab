@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 5857764902143324024}
   - component: {fileID: 5782240703937075911}
   - component: {fileID: 1134581118129656804}
+  - component: {fileID: 130017008261231913}
   m_Layer: 5
-  m_Name: Health
+  m_Name: Number
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89,6 +90,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed64c7687399bd644b8557da2bda86ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &130017008261231913
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873492185061927527}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5ee2ea943a7293d4e8c2130c2e4a9056, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5184306782841213134
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +123,7 @@ GameObject:
   - component: {fileID: 2192539929590395920}
   - component: {fileID: 6874991615414553628}
   - component: {fileID: 4682699005154598532}
+  - component: {fileID: 2729708190539018841}
   m_Layer: 5
   m_Name: DisplayNumber
   m_TagString: Untagged
@@ -153,6 +176,9 @@ MonoBehaviour:
   popupParent: {fileID: 0}
   showPopup: 1
   highlight: 0
+  anim: {fileID: 130017008261231913}
+  star: 0
+  image: {fileID: 5782240703937075911}
 --- !u!225 &4682699005154598532
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -165,6 +191,29 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!223 &2729708190539018841
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5184306782841213134}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 1
+  m_TargetDisplay: 0
 --- !u!1 &5451949545356535859
 GameObject:
   m_ObjectHideFlags: 0

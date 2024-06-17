@@ -13,6 +13,7 @@ TagManager:
   - Highlight
   - popup
   - PopupParent
+  - Trash
   layers:
   - Default
   - TransparentFX

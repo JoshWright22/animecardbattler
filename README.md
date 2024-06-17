@@ -12,14 +12,13 @@ When one of the lanes only has one character in it that character acts from both
 
 Todo: 
 BUY MENU:
-Attack and health values
+
 Card Animations
+rework animations
 Card Popup Descriptions
+buy shop effects
 
 
-Round/Gold/Health Values and display
-Play and reroll button visuals
-trash!!!!
 Video 1
 Combat Ui functional 
 Combat functionality

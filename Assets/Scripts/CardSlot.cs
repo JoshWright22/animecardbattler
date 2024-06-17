@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Kryz.CharacterStats;
@@ -10,6 +11,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     public Vector2 cardCordinates;
     [SerializeField]
     public Card cardInSlot;
+    public String cardName;
     public GameObject cardPrefab;
     public GameObject highlightPrefab;
     public GameObject tempCard;
@@ -28,6 +30,12 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     }
 
     private void Update() {
+        if (cardInSlot != null)
+        {
+            cardName = this.cardInSlot.toString();
+        }else{
+            cardName = "None";
+        }
         if (attackPopup != null && healthPopup != null) {
             if((mouseonthis || attackPopup.GetComponent<DisplayNumber>().highlight || healthPopup.GetComponent<DisplayNumber>().highlight) && !highlightisenabled)
             {
@@ -70,6 +78,35 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 }
             }
         }
+        if (attackPopup != null && healthPopup != null) {
+            
+            if(cardInSlot == null)
+            {
+                attackPopup.SetActive(false);
+                healthPopup.SetActive(false);
+            }else
+            {
+                attackPopup.SetActive(true);
+                healthPopup.SetActive(true);
+                attackPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Damage.Value;
+                healthPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Health.Value;
+            }
+        }
+    }
+
+    private void LateUpdate(){
+        if (attackPopup != null && healthPopup != null) {
+            
+            if(cardInSlot == null)
+            {
+                attackPopup.SetActive(false);
+                healthPopup.SetActive(false);
+            }else
+            {
+                attackPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Damage.Value;
+                healthPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Health.Value;
+            }
+        }
     }
 
     private void OnEnable() {
@@ -83,13 +120,6 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 attackPopup.SetActive(true);
                 healthPopup.SetActive(true);
             }
-        }
-    }
-
-    private void OnDisable() {
-        if (attackPopup != null && healthPopup != null) {
-            attackPopup.SetActive(false);
-            healthPopup.SetActive(false);
         }
     }
 
@@ -197,6 +227,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 Destroy(child.gameObject);
             }
         }
+        this.cardInSlot = card;
         Instantiate(cardPrefab, this.transform).GetComponent<CardInteract>().card = card;
     }
 
@@ -209,6 +240,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 Destroy(child.gameObject);
             }
         }
+        this.cardInSlot = null;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

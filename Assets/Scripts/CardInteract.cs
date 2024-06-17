@@ -25,8 +25,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     public TMP_Text textLevel;
     [SerializeField]
     private Buymanager buymanager;
-    [SerializeField]
-    private CardImageManager imageManager;
     [HideInInspector]
     public Transform dropOnParent;
     public RectTransform cardRect;
@@ -39,7 +37,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     private void Start() {
         inCombat = false;
         buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
-        imageManager = GameObject.FindGameObjectWithTag("CardImageManager").GetComponent<CardImageManager>();
         imageObject.transform.localScale = new Vector3(Mathf.Sign( Random.Range (-1f,1f) ), 1, 1);
         popupParent = GameObject.FindGameObjectWithTag("PopupParent");
     }
@@ -50,11 +47,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
     }
 
     private void Update() {
-        image.sprite = imageManager.GetCardSprite(card);
-        if(transform.parent.GetComponent<CloseCard>() != null) 
-        {
-            this.transform.parent.GetComponent<CloseCard>().cardAnim = cardAnim;
-        }
         
     }
 
@@ -118,6 +110,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {
             //Move cards that aren't in shop
+            Debug.Log(this.card + " was moved   ");
             if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3)
             {
                 Debug.Log("U");
@@ -141,34 +134,11 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
             }
             transform.SetParent(dropOnParent);
-        }else if(inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().cardInSlot != null && !dropOnParent.GetComponent<CardSlot>().isOpen)
+        }else if(!inShop && dropOnParent.tag == "Trash")
         {
-            //Buy from shop and open a new panel
-            Debug.Log(this.card + " was taken out of shop");
-            buymanager.buy(this.card);
-            this.GetComponent<CardAnimationHandler>().InvertCard(false);
-            this.GetComponent<CardAnimationHandler>().UnfreezeCard();
-            parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
-            this.inShop = false;
-            if (dropOnParent.gameObject.name == "CardSlot"){
-                buymanager.OpenLane(card, 1);
-                dropOnParent.GetComponent<CardSlot>().isOpen = true;
-                Destroy(this.gameObject);
-            }else if(dropOnParent.gameObject.name == "CardSlot (1)"){
-                buymanager.OpenLane(card, 2);
-                dropOnParent.GetComponent<CardSlot>().isOpen = true;
-                Destroy(this.gameObject);
-            }else if(dropOnParent.gameObject.name == "CardSlot (2)"){
-                buymanager.OpenLane(card, 3);
-                dropOnParent.GetComponent<CardSlot>().isOpen = true;
-                Destroy(this.gameObject);
-            }else{
-                transform.SetParent(parentAfterDrag);
-            }   
-        }else if(!inShop && dropOnParent.tag == "CardSlot")
-        {
-            //Move from cardslot and open a new panel
-            transform.SetParent(parentAfterDrag);
+            parentAfterDrag.GetComponent<CardSlot>().despawnCard();
+            buymanager.gold++;
+            Destroy(this.gameObject);
         }else
         {
             //Otherwise reset parent

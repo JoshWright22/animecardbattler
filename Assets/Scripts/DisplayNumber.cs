@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class DisplayNumber : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -12,19 +12,34 @@ public class DisplayNumber : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public Transform popupParent;
     public bool showPopup = true;
     public bool highlight = false;
+    public Animator anim;
+    public bool star;
+    public Image image;
 
     private void Start() {
-        this.gameObject.transform.SetParent(popupParent);
         if (!showPopup)
         {
             this.gameObject.SetActive(false);
         }
+        //anim.Play("New Animation");
+    }
+
+    private void OnEnable() {
+        anim.Play("New Animation");
     }
 
     // Update is called once per frame
     void Update()
     {
         text.text = number.ToString();
+        if (star)
+        {
+            this.image.enabled = false;
+            this.text.enabled = false;
+        }else{
+            this.image.enabled = true;
+            this.text.enabled = true;
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)

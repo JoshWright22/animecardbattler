@@ -8,9 +8,28 @@ public class CardAnimationHandler : MonoBehaviour
     [SerializeField]
     private Animator cardAnim;
     [SerializeField]
+    private AnimatorOverrideController animController;
+    [SerializeField]
     private Material invTexture;
     [SerializeField]
     private Image cardImage;
+    [SerializeField]
+    private CardInteract cardInteract;
+
+    private void OnEnable() {
+        if(cardInteract.card != null) {
+            animController = Resources.Load(cardInteract.card.Name + "Override", typeof(AnimatorOverrideController)) as AnimatorOverrideController;
+            if (animController != null) {
+                cardAnim.runtimeAnimatorController = animController;
+                Debug.Log("Enabled animation of: " + cardInteract.card.Name + " in slot: " + this.gameObject.transform.parent.name);
+            }
+        }
+        OpenCard();
+    }
+
+    private void Start() {
+        OnEnable();
+    }
 
     public void CloseCard()
     {
@@ -42,5 +61,6 @@ public class CardAnimationHandler : MonoBehaviour
         {
             cardImage.material = null;
         }
+        
     }
 }
