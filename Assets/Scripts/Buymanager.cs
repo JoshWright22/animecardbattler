@@ -1,7 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -136,7 +132,7 @@ public class Buymanager : MonoBehaviour
             gold -= 1;
             foreach (var slot in shopSlots)
             {
-                slot.spawnTierCard(this.currentRank);
+                slot.spawnTierCard(Random.Range(1, this.currentRank + 1));
             }
         }
     }

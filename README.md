@@ -15,9 +15,13 @@ When one of the lanes only has one character in it that character acts from both
 Todo: 
 BUY MENU:
 
-Write Card Descriptions
-Play Button working
+-Level Display
+-Card Buy Effects
+-Write Card Descriptions
+-Play Button working
+Finish Animations
 Trash Display
+Background display
 Current max Level display
 Basic win and lose combat
 Basic cards through level 3
