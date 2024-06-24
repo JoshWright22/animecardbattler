@@ -109,6 +109,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
             }
             transform.SetParent(dropOnParent);
+            this.transform.GetComponentInParent<CardSlot>().OnBuyEffects();
             
         }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
         {

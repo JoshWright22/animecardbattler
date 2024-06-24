@@ -7,10 +7,29 @@ using UnityEngine;
 
 public class Field
 {
-    public Card[,] cardField = new Card[4, 3];
+    public CardSlot[,] cardField = new CardSlot[4, 3];
     public bool inCombat = false;
     public Card draggingCard;
-    public CombatSlot[,] slotField = new CombatSlot[4, 3];
+    public void SetSlots(CardSlot[] cf)
+    {
+        int i = 0;
+        int j = 0;
+        foreach (var slot in cf)
+        {
+            cardField [j, i] = slot;
+            if(slot != null)
+            {
+                cardField [j, i].cardCordinates = new Vector2Int(j, i);
+            }
+            i++;
+            if (i >= 3)
+            {
+                j++;
+                i = 0;
+            }
+        }
+    }
+    
     public override string ToString()
     {
         string outString = "";
@@ -20,7 +39,7 @@ public class Field
             {
                 if (cardField[i, j] != null)
                 {
-                    outString += "\t" + cardField[i, j] + " " + cardField[i, j].combatDamage.Value + " " + cardField[i, j].combatHealth.Value + "\t";
+                    outString += "\t" + cardField[i, j].cardInSlot + " " + cardField[i, j].cardInSlot.combatDamage.Value + " " + cardField[i, j].cardInSlot.combatHealth.Value + "\t";
                 }
                 else{
                     outString += "\t" + " None  0 0" + "\t";
@@ -32,16 +51,15 @@ public class Field
     }
     public void AddCard(Vector2Int loc, Card card)
     {
-        cardField[loc.x, loc.y] = card;
-        cardField[loc.x, loc.y].location = loc;
+        cardField[loc.x, loc.y].spawnCard(card);
     }
     public Card GetCard(Vector2Int loc)
     {
-        return cardField[loc.x, loc.y];
+        return cardField[loc.x, loc.y].cardInSlot;
     }
     public void RemoveCard(Vector2Int loc)
     {
-        cardField[loc.x, loc.y] = null;
+        cardField[loc.x, loc.y].cardInSlot = null;
     }
     public void RemoveDead()
     {
@@ -49,10 +67,9 @@ public class Field
         {
             for (int j = 0; j < cardField.GetLength(1); j++)
             {
-                if (cardField[i, j] == null || cardField[i, j].combatHealth.Value <= 0)
+                if (cardField[i, j] == null || cardField[i, j].cardInSlot.combatHealth.Value <= 0)
                 {
                     cardField[i, j] = null;
-                    slotField[i, j].destroyCard();
                 }
             }
         }
@@ -62,41 +79,41 @@ public class Field
     public void RowAttack(int row)
     {
         inCombat = true;
-        ParseOnAttackEffects(cardField[0, row], 1);
+        ParseOnAttackEffects(cardField[0, row].cardInSlot, 1);
         RemoveDead();
-        ParseOnAttackEffects(cardField[1, row], 1);
+        ParseOnAttackEffects(cardField[1, row].cardInSlot, 1);
         RemoveDead();
-        ParseOnAttackEffects(cardField[2, row], -1);
+        ParseOnAttackEffects(cardField[2, row].cardInSlot, -1);
         RemoveDead();
-        ParseOnAttackEffects(cardField[3, row], -1);
+        ParseOnAttackEffects(cardField[3, row].cardInSlot, -1);
         RemoveDead();
         Card attackerEnemy;
         Card attackerFriendly;
-        if (cardField[1, row] != null)
+        if (cardField[1, row].cardInSlot != null)
         {
-            attackerEnemy = cardField[1, row];
+            attackerEnemy = cardField[1, row].cardInSlot;
         }
         else
         {
-            if(cardField[0, row] == null)
+            if(cardField[0, row].cardInSlot == null)
             {
                 Debug.Log("No Cards in this row for enemies");
                 return;
             }
-            attackerEnemy = cardField[0, row];
+            attackerEnemy = cardField[0, row].cardInSlot;
         }
-        if (cardField[2, row] != null)
+        if (cardField[2, row].cardInSlot != null)
         {
-            attackerFriendly = cardField[2, row];
+            attackerFriendly = cardField[2, row].cardInSlot;
         }
         else
         {
-            if(cardField[3, row] == null)
+            if(cardField[3, row].cardInSlot == null)
             {
                 Debug.Log("No Cards in this row for allies");
                 return;
             }
-            attackerFriendly = cardField[3, row];
+            attackerFriendly = cardField[3, row].cardInSlot;
         }
         Effect damageFromFriendly = new Effect
         {
@@ -132,18 +149,19 @@ public class Field
         }
     }
 
-    public int ParseOnBuyEffects(Card card, int gold)
+    public int ParseOnBuyEffects(Vector2Int loc, int gold)
     {
-        if (card == null)
+        Debug.Log(loc +  " " + gold);
+        if (loc == null)
         {
             return gold;
         }
-        if(card.onBuy() == null || card.location == null)
+        if(cardField[loc.x, loc.y].cardInSlot.onBuy() == null)
         {
             return gold;
         }
-        Effect[] effects = card.onBuy();
-        Vector2Int startingLocation = card.location;
+        Effect[] effects = cardField[loc.x, loc.y].cardInSlot.onBuy();
+        Vector2Int startingLocation = loc;
         foreach (var efct in effects)
         {
             efct.direction = new Vector2Int(efct.direction.x * -1, efct.direction.y * -1);
@@ -172,7 +190,7 @@ public class Field
             return;
         }
 
-        if(cardField[targetLocation.x, targetLocation.y] == null)
+        if(cardField[targetLocation.x, targetLocation.y].cardInSlot == null)
         {
             Debug.Log("Target Location has no Card.");
             return;
@@ -182,36 +200,32 @@ public class Field
         {
             if (effect.combatDamage != null)
             {
-                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatDamage);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.combatHealth.AddModifier(effect.combatDamage);
             }
             if (effect.combatHeal != null)
             {
-                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHeal);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.combatHealth.AddModifier(effect.combatHeal);
             }
             if (effect.combatDamageBuff != null)
             {
-                cardField[targetLocation.x, targetLocation.y].combatDamage.AddModifier(effect.combatDamageBuff);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.combatDamage.AddModifier(effect.combatDamageBuff);
             }
             if (effect.combatHealthBuff != null)
             {
-                cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.combatHealth.AddModifier(effect.combatHealthBuff);
             }
         }else
         {
             if (effect.healthBuff != null)
             {
-                cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.Health.AddModifier(effect.healthBuff);
             }
             if (effect.damageBuff != null)
             {
-                cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+                cardField[targetLocation.x, targetLocation.y].cardInSlot.Damage.AddModifier(effect.damageBuff);
             }
         }
         Debug.Log(startingLocation + " Applied effects to: " + targetLocation); 
-    }
-
-    public Card UpdateCard(Vector2Int loc) {
-        return cardField[loc.x, loc.y];
     }
 }
 

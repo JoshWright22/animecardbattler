@@ -33,9 +33,9 @@ public class BattleManager : MonoBehaviour
             slotField[2, i] = rowThree[i];
             slotField[3, i] = rowFour[i];
         }
-        
-        field.slotField = slotField;
     }
+
+
 
     public void setField()
     {

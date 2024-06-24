@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public bool isBuyer;
-    public Vector2 cardCordinates;
+    public Vector2Int cardCordinates;
     [SerializeField]
     public Card cardInSlot;
     public String cardName;
@@ -25,9 +25,9 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     public GameObject xp;
     public bool highlightisenabled = false;
     public bool mouseonthis = false;
-    
+    public Buymanager buymanager;
     void Start() {
-        
+        buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
     }
 
     private void Update() {
@@ -192,6 +192,14 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
             }
         }
         
+    }
+    public void OnLevelEffects(){
+        
+    }
+
+
+    public void OnBuyEffects(){
+        this.buymanager.BuyTrigger(this.cardCordinates);
     }
 
     public virtual bool canPlace(Card card){

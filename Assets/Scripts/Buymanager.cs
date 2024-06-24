@@ -19,13 +19,13 @@ public class Buymanager : MonoBehaviour
     private CardSlot bonusSlotOne;
     [SerializeField]
     private CardSlot bonusSlotTwo;
-    public CardSlot[] teamSlots = new CardSlot[6];
+    public CardSlot[] fieldSlots = new CardSlot[12];
     public TMP_Text textGold;
     public TMP_Text textHealth;
     public TMP_Text textRound;
     [SerializeField]
     private Animator canvasAnim;
-    private Field field;
+    private Field field = new Field();
 
     void newRound()
     {
@@ -43,11 +43,22 @@ public class Buymanager : MonoBehaviour
             int i = 0;
             foreach (var card in alliedTeam.totalCards)
             {
-                teamSlots[i].spawnCard(card);
+                fieldSlots[i].spawnCard(card);
                 i++;
             }
         }
+        field.SetSlots(fieldSlots);
+    }
+
+    public void BuyTrigger(Vector2Int location)
+    {
         
+        gold = field.ParseOnBuyEffects(location, gold);
+    }
+
+    public void LevelUpTrigger()
+    {
+
     }
 
     private void setData()

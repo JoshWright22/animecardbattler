@@ -220,7 +220,7 @@ public class TutorialGirl : Card
             direction = new Vector2Int(0, 1),
             healthBuff = new StatModifier(5, StatModType.Flat)
         };
-        effects[0] = new Effect
+        effects[1] = new Effect
         {
             direction = new Vector2Int(0, -1),
             healthBuff = new StatModifier(5, StatModType.Flat)
