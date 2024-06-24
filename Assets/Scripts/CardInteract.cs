@@ -138,6 +138,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             transform.SetParent(dropOnParent);
         }else if(!inShop && dropOnParent.tag == "Trash")
         {
+            //Dropped cards on trash
             parentAfterDrag.GetComponent<CardSlot>().despawnCard();
             buymanager.gold++;
             Destroy(this.gameObject);

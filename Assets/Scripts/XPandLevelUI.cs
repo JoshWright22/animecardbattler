@@ -13,7 +13,15 @@ public class XPandLevelUI : MonoBehaviour
 
     private void Update() {
         if (card != null) {
-            experience.text = "Level: " + (card.level + 1).ToString() + "\n XP: " + (card.experience - 1).ToString();
+            experience.text = "Level: " + (card.level + 1).ToString(); 
+            if (card.level == 2){
+
+            }else if (card.level == 1){
+                experience.text += "\n XP: " + card.experience.ToString();
+            }
+            else{
+                experience.text += "\n XP: " + (card.experience - 1).ToString();
+            }
         }else{
             experience.text = "";
         }
@@ -23,4 +31,11 @@ public class XPandLevelUI : MonoBehaviour
     private void OnEnable() {
         anim.Play("New Animation");
     }
+
+    public void LevelUp()
+    {
+        anim.Play("New Animation");
+    }
+
+
 }

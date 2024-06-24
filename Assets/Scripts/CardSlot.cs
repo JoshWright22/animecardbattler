@@ -51,6 +51,16 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 healthPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Health.Value;
             }
         }
+        if (xp != null) {
+            
+            if(cardInSlot == null)
+            {
+                xp.SetActive(false);
+            }else
+            {
+                xp.SetActive(true);
+            }
+        }
         xp.GetComponent<XPandLevelUI>().card = cardInSlot;
     }
 
@@ -106,6 +116,9 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     {
         Card childCard = null;
         bool thereisNoCard = true;
+        this.xp.GetComponent<XPandLevelUI>().LevelUp();
+        this.attackPopup.GetComponent<DisplayNumber>().LevelUp();
+        this.healthPopup.GetComponent<DisplayNumber>().LevelUp();
         foreach(Transform child in this.transform)
         {
             if(child.tag == "Card")

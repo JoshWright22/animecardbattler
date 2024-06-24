@@ -28,6 +28,11 @@ public class DisplayNumber : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         anim.Play("New Animation");
     }
 
+    public void LevelUp()
+    {
+        anim.Play("New Animation");
+    }
+
     // Update is called once per frame
     void Update()
     {
