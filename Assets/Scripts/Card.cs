@@ -5,6 +5,7 @@ using Kryz.CharacterStats;
 using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 [System.Serializable]
 
@@ -20,6 +21,17 @@ public abstract class Card
         Strelitzia, 
         TutorialGirl
     }
+
+    public static CardType[] rankOne = {
+        CardType.ZeroTwo,
+        CardType.TutorialGirl
+    };
+    public static CardType[] rankTwo = {
+        CardType.Ichigo,
+    };
+    public static CardType[] rankThree;
+    public static CardType[] rankFour;
+    public static CardType[] rankFive;
     
     public static Card Create(CardType  cardType)
     {
@@ -44,6 +56,20 @@ public abstract class Card
            default: throw new ArgumentOutOfRangeException();
         }
     }
+
+    public static Card CreateRank(int rank)
+    {
+        switch (rank)
+        {
+           case 1: return Card.Create(rankOne[Random.Range(0, rankOne.Length)]);
+           case 2: return Card.Create(rankTwo[Random.Range(0, rankTwo.Length)]);
+           case 3: return Card.Create(rankThree[Random.Range(0, rankThree.Length)]);
+           case 4: return Card.Create(rankFour[Random.Range(0, rankFour.Length)]);
+           case 5: return Card.Create(rankFive[Random.Range(0, rankFive.Length)]);
+           default: return Card.Create(rankFive[Random.Range(0, rankFive.Length)]);
+        }
+    }
+
     public virtual bool IsImplimented{  get { return false; } }
     public abstract CardType type{ get; }
     public abstract string Name{ get; }
@@ -142,7 +168,7 @@ public class ZeroTwo : Card
     public override CardType type{ get{ return CardType.ZeroTwo; } }
     public override string Name { get { return "Zero Two"; } }
     public override string DisplayName{ get { return "Two Zero"; } }
-    public override string Description { get { return "TODO:TEMP"; } }
+    public override string Description { get { return "<b>On Attack</b>: Deal 5 damage to <sprite name=\"ArrowTop\"><sprite name=\"ArrowTop\">"; } }
     public override string promoteWithName{  get { return "None"; } }
     public override int Rank { get { return 1; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }
@@ -173,7 +199,7 @@ public class TutorialGirl : Card
     public override CardType type{ get{ return CardType.TutorialGirl; } }
     public override string Name { get { return "Tutorial Girl"; } }
     public override string DisplayName{ get { return "Tutorial Chan"; } }
-    public override string Description { get { return "TODO:TEMP"; } }
+    public override string Description { get { return "<b>On Buy</b>: Give 5 Health to <sprite name=\"ArrowLeft\"> and <sprite name=\"ArrowRight\">"; } }
     public override string promoteWithName{  get { return "None"; } }
     public override int Rank { get { return 1; } }
     public override CardType promoteToName{  get { return CardType.None; } }
@@ -185,6 +211,22 @@ public class TutorialGirl : Card
         this.combatDamage = this.Damage;
         this.combatHealth = this.Health;
     }
+
+    public override Effect[] onBuy(){
+        
+        Effect[] effects = new Effect[2];
+        effects[0] = new Effect
+        {
+            direction = new Vector2Int(0, 1),
+            healthBuff = new StatModifier(5, StatModType.Flat)
+        };
+        effects[0] = new Effect
+        {
+            direction = new Vector2Int(0, -1),
+            healthBuff = new StatModifier(5, StatModType.Flat)
+        };
+        return effects;
+    }
 }
 
 public class Ichigo : Card
@@ -193,7 +235,7 @@ public class Ichigo : Card
     public override CardType type{ get{ return CardType.Ichigo; } }
     public override string Name { get { return "Ichigo"; } }
     public override string DisplayName{ get { return "Ogichi"; } }
-    public override string Description { get { return "TODO:TEMP"; } }
+    public override string Description { get { return ""; } }
     public override string promoteWithName{  get { return "None"; } }
     public override int Rank { get { return 2; } }
     public override CardType promoteToName{  get { return CardType.Strelitzia; } }

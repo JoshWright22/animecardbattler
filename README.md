@@ -10,22 +10,27 @@ When one of the lanes only has one character in it that character acts from both
 ?Highlights the slots when hovered over?
 ?speed up animations?
 
+<b>On Attack</b>: Deal 5 damage to <sprite name="ArrowTopRight"> and <sprite name="ArrowTopLeft">
+
 Todo: 
 BUY MENU:
 
-Card Animations
-rework animations
-Card Popup Descriptions
-buy shop effects
-
-
-Video 1
+Level Display
+Card Buy Effects
+Write Card Descriptions
+Play Button working
+Trash Display
+Current max Level display
+Basic win and lose combat
+Basic cards through level 3
+Video 2
+sounds effects
+Online and basic playable
+playtests
+Video 3
 Combat Ui functional 
 Combat functionality
 combat animations
-Video 2
-Online and basic playable
-Video 3
 transition animations and background details
 additional cards and brainstorming card effects
 implementing weird triggers and effects

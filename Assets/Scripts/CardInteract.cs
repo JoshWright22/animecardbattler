@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
-using System.Xml.Serialization;
-using Unity.VisualScripting;
+
 
 public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
@@ -46,8 +45,12 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         this.cardAnim.SetTrigger("Open");
     }
 
+    private float tilt;
     private void Update() {
-        
+        if (beingHeld)
+        {
+            transform.position = Input.mousePosition;
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -63,7 +66,6 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = Input.mousePosition;
         beingHeld = true;
     }
 
@@ -83,7 +85,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             this.GetComponent<CardAnimationHandler>().UnfreezeCard();
             parentAfterDrag.GetComponent<BuySlot>().isFrozen = false;
             this.inShop = false;
-            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3)
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3 && dropOnParent.GetComponent<CardSlot>().cardInSlot != this.card)
             {
                 Debug.Log("BoundingSphere");
                 buymanager.Bonus();
@@ -111,7 +113,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         {
             //Move cards that aren't in shop
             Debug.Log(this.card + " was moved   ");
-            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3)
+            if(dropOnParent.GetComponent<CardSlot>().cardInSlot != null && dropOnParent.GetComponent<CardSlot>().cardInSlot.experience + card.experience >= 3 && dropOnParent.GetComponent<CardSlot>().cardInSlot != this.card)
             {
                 Debug.Log("U");
                 buymanager.Bonus();

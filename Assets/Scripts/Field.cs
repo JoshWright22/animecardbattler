@@ -56,20 +56,19 @@ public class Field
                 }
             }
         }
-        
         Debug.Log(this.ToString());
     }
 
     public void RowAttack(int row)
     {
         inCombat = true;
-        ParseEffects(cardField[0, row], 1);
+        ParseOnAttackEffects(cardField[0, row], 1);
         RemoveDead();
-        ParseEffects(cardField[1, row], 1);
+        ParseOnAttackEffects(cardField[1, row], 1);
         RemoveDead();
-        ParseEffects(cardField[2, row], -1);
+        ParseOnAttackEffects(cardField[2, row], -1);
         RemoveDead();
-        ParseEffects(cardField[3, row], -1);
+        ParseOnAttackEffects(cardField[3, row], -1);
         RemoveDead();
         Card attackerEnemy;
         Card attackerFriendly;
@@ -114,7 +113,7 @@ public class Field
         RemoveDead();
     }
 
-    public void ParseEffects(Card card, int mod)
+    public void ParseOnAttackEffects(Card card, int mod)
     {
         if (card == null)
         {
@@ -131,6 +130,26 @@ public class Field
             efct.direction = new Vector2Int(efct.direction.x * mod, efct.direction.y * mod);
             ApplyEffect(startingLocation, efct);
         }
+    }
+
+    public int ParseOnBuyEffects(Card card, int gold)
+    {
+        if (card == null)
+        {
+            return gold;
+        }
+        if(card.onBuy() == null || card.location == null)
+        {
+            return gold;
+        }
+        Effect[] effects = card.onBuy();
+        Vector2Int startingLocation = card.location;
+        foreach (var efct in effects)
+        {
+            efct.direction = new Vector2Int(efct.direction.x * -1, efct.direction.y * -1);
+            ApplyEffect(startingLocation, efct);
+        }
+        return gold;
     }
 
     public void ApplyEffect(Vector2Int startingLocation, Effect effect)
@@ -177,16 +196,20 @@ public class Field
             {
                 cardField[targetLocation.x, targetLocation.y].combatHealth.AddModifier(effect.combatHealthBuff);
             }
-            // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
-            // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
         }else
         {
-            // cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
-            // cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+            if (effect.healthBuff != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].Health.AddModifier(effect.healthBuff);
+            }
+            if (effect.damageBuff != null)
+            {
+                cardField[targetLocation.x, targetLocation.y].Damage.AddModifier(effect.damageBuff);
+            }
         }
-        Debug.Log(startingLocation + " Applied effects to: " + targetLocation);
-        
+        Debug.Log(startingLocation + " Applied effects to: " + targetLocation); 
     }
+
     public Card UpdateCard(Vector2Int loc) {
         return cardField[loc.x, loc.y];
     }

@@ -22,6 +22,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     public bool isOpen;
     public GameObject attackPopup;
     public GameObject healthPopup;
+    public GameObject xp;
     public bool highlightisenabled = false;
     public bool mouseonthis = false;
     
@@ -37,48 +38,6 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
             cardName = "None";
         }
         if (attackPopup != null && healthPopup != null) {
-            if((mouseonthis || attackPopup.GetComponent<DisplayNumber>().highlight || healthPopup.GetComponent<DisplayNumber>().highlight) && !highlightisenabled)
-            {
-                Instantiate(highlightPrefab, this.transform);
-                foreach(Transform child in this.transform)
-                {
-                    if(child.tag == "Card")
-                    {
-                        child.GetComponent<CardInteract>().CreatePopup();
-                    }
-                }
-                highlightisenabled = true;
-            }else if(!mouseonthis && !attackPopup.GetComponent<DisplayNumber>().highlight && !healthPopup.GetComponent<DisplayNumber>().highlight && highlightisenabled){
-                highlightisenabled = false;
-                foreach(Transform child in this.transform)
-                {
-                    if(child.tag == "Highlight")
-                    {
-                        Destroy(child.gameObject);
-                    }
-                    if(child.tag == "Card")
-                    {
-                        child.GetComponent<CardInteract>().DestoryPopup();
-                    }
-                }
-            }
-        }else{
-            if(mouseonthis  && !highlightisenabled)
-            {
-                Instantiate(highlightPrefab, this.transform);
-                highlightisenabled = true;
-            }else if(!mouseonthis && highlightisenabled){
-                highlightisenabled = false;
-                foreach(Transform child in this.transform)
-                {
-                    if(child.tag == "Highlight")
-                    {
-                        Destroy(child.gameObject);
-                    }
-                }
-            }
-        }
-        if (attackPopup != null && healthPopup != null) {
             
             if(cardInSlot == null)
             {
@@ -92,6 +51,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 healthPopup.GetComponent<DisplayNumber>().number = (int)this.cardInSlot.Health.Value;
             }
         }
+        xp.GetComponent<XPandLevelUI>().card = cardInSlot;
     }
 
     private void LateUpdate(){
@@ -212,6 +172,21 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
         tempCard.GetComponent<CardInteract>().inShop = false;
         this.cardInSlot = tempCard.GetComponent<CardInteract>().card;
         
+    }
+
+    public virtual void spawnTierCard(int rank)
+    {
+        foreach(Transform child in this.transform)
+        {
+            if(child.tag == "Card")
+            {
+                Destroy(child.gameObject);
+            }
+        }
+        tempCard = Instantiate(cardPrefab, this.transform);
+        tempCard.GetComponent<CardInteract>().card = Card.CreateRank(rank);
+        tempCard.GetComponent<CardInteract>().inShop = true;
+        this.cardInSlot = tempCard.GetComponent<CardInteract>().card;
     }
 
     public virtual void spawnCard(Card card)

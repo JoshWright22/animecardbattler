@@ -9,10 +9,14 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
     public bool isFrozen;
     public GameObject freezeImage;
     public GameObject[] stars;
+    public bool canFreeze = false;
     void OnEnable() {
         if(isBuyer)
         {
-            spawnRandomCard();
+            if(cardInSlot != null)
+            {
+                spawnTierCard(this.cardInSlot.Rank);
+            }
             if (attackPopup != null && healthPopup != null) {
                 attackPopup.SetActive(true);
                 healthPopup.SetActive(true);
@@ -28,16 +32,15 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
     }
 
     private void Update() {
+        for (int i = 0; i < stars.Length; i++)
+        {
+            stars[i].GetComponent<DisplayNumber>().star = true;
+        }
         if (this.cardInSlot != null)
         {
             for (int i = 0; i < this.cardInSlot.Rank; i++)
             {
                 stars[i].GetComponent<DisplayNumber>().star = false;
-            }
-        }else{
-            for (int i = 0; i < stars.Length; i++)
-            {
-                stars[i].GetComponent<DisplayNumber>().star = true;
             }
         }
 
@@ -161,9 +164,29 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
         }
     }
 
+    public override void spawnTierCard(int rank)
+    {
+        if(!isFrozen)
+        {
+            foreach(Transform child in this.transform)
+            {
+                if(child.tag == "Card")
+                {
+                    Destroy(child.gameObject);
+                }
+            }
+            tempCard = Instantiate(cardPrefab, this.transform);
+            tempCard.GetComponent<CardInteract>().card = Card.CreateRank(rank);
+            tempCard.GetComponent<CardInteract>().inShop = true;
+            this.cardInSlot = tempCard.GetComponent<CardInteract>().card;
+            
+        }
+    }
+
     public void OnPointerDown (PointerEventData eventData) 
 	{
-		if (eventData.button == PointerEventData.InputButton.Right && this.isBuyer) {
+		if (eventData.button == PointerEventData.InputButton.Right && this.canFreeze) {
+            Debug.Log("Attempt to freeze");
             bool thereisNoCard = false;
             foreach(Transform child in this.transform)
             {

@@ -13,6 +13,7 @@ public class ManagePopup : MonoBehaviour
     public TMP_Text textName;
     public TMP_Text textExperience;
     public TMP_Text textLevel;
+    public TMP_Text textDescription;
     public bool inCombat;
     private Vector2 anchorMin;
     private Vector2 anchorMax;
@@ -42,7 +43,6 @@ public class ManagePopup : MonoBehaviour
     void Update()
     {
         textName.text = card.DisplayName;
-        textLevel.text = card.level.ToString();
-        textExperience.text = (card.experience - 1).ToString() + "/2";
+        textDescription.text = card.Description;
     }
 }
