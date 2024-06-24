@@ -61,6 +61,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         image.raycastTarget = false;
+        parentAfterDrag.GetComponent<CardSlot>().cardInSlot = null;
         this.DestoryPopup();
     }
 
@@ -147,7 +148,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
             //Otherwise reset parent
             transform.SetParent(parentAfterDrag);
         }
-        
+        this.GetComponentInParent<CardSlot>().cardInSlot = card;
         cardRect.anchoredPosition = Vector3.zero;
         cardRect.sizeDelta = Vector2.zero;
         image.raycastTarget = true;

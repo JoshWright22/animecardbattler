@@ -15,7 +15,6 @@ When one of the lanes only has one character in it that character acts from both
 Todo: 
 BUY MENU:
 
-Level Display
 Card Buy Effects
 Write Card Descriptions
 Play Button working

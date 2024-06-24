@@ -53,6 +53,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
         }
         if (xp != null) {
             
+            xp.GetComponent<XPandLevelUI>().card = cardInSlot;
             if(cardInSlot == null)
             {
                 xp.SetActive(false);
@@ -61,7 +62,48 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
                 xp.SetActive(true);
             }
         }
-        xp.GetComponent<XPandLevelUI>().card = cardInSlot;
+        if (attackPopup != null && healthPopup != null) {
+            if((mouseonthis || attackPopup.GetComponent<DisplayNumber>().highlight || healthPopup.GetComponent<DisplayNumber>().highlight) && !highlightisenabled)
+            {
+                Instantiate(highlightPrefab, this.transform);
+                foreach(Transform child in this.transform)
+                {
+                    if(child.tag == "Card")
+                    {
+                        child.GetComponent<CardInteract>().CreatePopup();
+                    }
+                }
+                highlightisenabled = true;
+            }else if(!mouseonthis && !attackPopup.GetComponent<DisplayNumber>().highlight && !healthPopup.GetComponent<DisplayNumber>().highlight && highlightisenabled){
+                highlightisenabled = false;
+                foreach(Transform child in this.transform)
+                {
+                    if(child.tag == "Highlight")
+                    {
+                        Destroy(child.gameObject);
+                    }
+                    if(child.tag == "Card")
+                    {
+                        child.GetComponent<CardInteract>().DestoryPopup();
+                    }
+                }
+            }
+        }else{
+            if(mouseonthis  && !highlightisenabled)
+            {
+                Instantiate(highlightPrefab, this.transform);
+                highlightisenabled = true;
+            }else if(!mouseonthis && highlightisenabled){
+                highlightisenabled = false;
+                foreach(Transform child in this.transform)
+                {
+                    if(child.tag == "Highlight")
+                    {
+                        Destroy(child.gameObject);
+                    }
+                }
+            }
+        }
     }
 
     private void LateUpdate(){
