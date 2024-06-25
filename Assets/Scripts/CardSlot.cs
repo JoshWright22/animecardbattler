@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Kryz.CharacterStats;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -27,7 +28,11 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
     public bool mouseonthis = false;
     public Buymanager buymanager;
     void Start() {
-        buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
+        if(GameObject.FindGameObjectsWithTag("BuyManager").Length == 1)
+        {
+            buymanager = GameObject.FindGameObjectWithTag("BuyManager").GetComponent<Buymanager>();
+        }
+        
     }
 
     private void Update() {
@@ -156,6 +161,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
 
     public virtual Card CombineCards(Card card)
     {
+        
         Card childCard = null;
         bool thereisNoCard = true;
         this.xp.GetComponent<XPandLevelUI>().LevelUp();

@@ -1,69 +1,78 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Kryz.CharacterStats;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
     Team alliedTeam;
     Team enemyTeam;
     Field field = new Field();
-    public CombatSlot[] rowOne = new CombatSlot[3];
-    public CombatSlot[] rowTwo = new CombatSlot[3];
-    public CombatSlot[] rowThree = new CombatSlot[3];
-    public CombatSlot[] rowFour = new CombatSlot[3];
-    public CombatSlot[,] slotField = new CombatSlot[4, 3];
-
+    public List<CombatSlot> listOfSlots = new List<CombatSlot>();
+    public GameObject rowOneCheckmark;
+    public GameObject rowTwoCheckmark;
+    public GameObject rowThreeCheckmark;
 
     // Start is called before the first frame update
     void Start()
     {
-        setField();
-        setSlotField();
-        field.RowAttack(0);
-    }
-
-    //Jankey solution to unity not allowing 2d arrys to be displayed in the editor
-    private void setSlotField()
-    {
-        for (int i = 0; i < rowOne.Length; i++)
-        {
-            slotField[0, i] = rowOne[i];
-            slotField[1, i] = rowTwo[i];
-            slotField[2, i] = rowThree[i];
-            slotField[3, i] = rowFour[i];
-        }
-    }
-
-
-
-    public void setField()
-    {
+        int i = 0;
+        int j = 0;
         alliedTeam = CardData.currentTeam;
         enemyTeam = CardData.currentEnemyTeam;
-        for (int i = 0; i < 2; i++)
+        foreach(var slot in listOfSlots)
         {
-            for (int j = 0; j < 3; j++)
+            if (CardData.currentEnemyTeam != null && slot.isEnemy)
             {
-                if(enemyTeam != null && enemyTeam.totalCards[i, j] != null )
-                {
-                    field.AddCard( new Vector2Int(i, j), enemyTeam.totalCards[i, j]);
-                }
-                if(alliedTeam != null && alliedTeam.totalCards[i, j] != null)
-                {
-                    field.AddCard( new Vector2Int(i + 2, j), alliedTeam.totalCards[i, j]);
-                }
+                slot.spawnCard( enemyTeam.totalCards[i]);
+                i++;
+            }else if(slot.isEnemy)
+            {
+                slot.cardInSlot = null;
+                i++;
+            }
+            if (CardData.currentTeam != null && !slot.isEnemy)
+            {
+                slot.spawnCard(alliedTeam.totalCards[j]);
+                j++;
+            }else if(!slot.isEnemy)
+            {
+                slot.cardInSlot = null;
+                j++;
             }
         }
-        Debug.Log(field);
-        for (int i = 0; i < rowOne.Length; i++)
+        foreach (var slot in listOfSlots)
         {
-            rowOne[i].spawnCard(field.GetCard(new Vector2Int(0, i)));
-            rowTwo[i].spawnCard(field.GetCard(new Vector2Int(1, i)));
-            rowThree[i].spawnCard(field.GetCard(new Vector2Int(2, i)));
-            rowFour[i].spawnCard(field.GetCard(new Vector2Int(3, i)));
+            if (slot.cardInSlot != null)
+            {
+                slot.cardInSlot.combatDamage = new CharacterStat(slot.cardInSlot.Damage.Value);
+                slot.cardInSlot.combatHealth = new CharacterStat(slot.cardInSlot.Health.Value);
+            }
+            
         }
-        
+        field.SetSlots(listOfSlots.ToArray());
+
+        //Enable Checkmarks
+        String[] combatResults = field.Combat();
+        rowOneCheckmark.GetComponent<TMP_Text>().text = combatResults[0] + "!";
+        rowTwoCheckmark.GetComponent<TMP_Text>().text = combatResults[1] + "!";
+        rowThreeCheckmark.GetComponent<TMP_Text>().text = combatResults[2] + "!";   
+
+        //Go to buy menu
+        StartCoroutine(WaitCoroutine());
+    }
+
+    IEnumerator WaitCoroutine()
+    {
+        //Wait
+        yield return new WaitForSeconds(10);
+
+        //Go back to buy menu
+        SceneManager.LoadScene("BuyMenu");
     }
 
     // Update is called once per frame

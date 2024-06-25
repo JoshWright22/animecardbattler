@@ -8,8 +8,8 @@ using UnityEngine;
 public class Field
 {
     public CardSlot[,] cardField = new CardSlot[4, 3];
+    public CardSlot[,] extraCardSlots = new CardSlot[4, 3];
     public bool inCombat = false;
-    public Card draggingCard;
     public void SetSlots(CardSlot[] cf)
     {
         int i = 0;
@@ -37,7 +37,7 @@ public class Field
         {
             for (int j = 0; j < cardField.GetLength(1); j++)
             {
-                if (cardField[i, j] != null)
+                if (cardField[i, j].cardInSlot != null)
                 {
                     outString += "\t" + cardField[i, j].cardInSlot + " " + cardField[i, j].cardInSlot.combatDamage.Value + " " + cardField[i, j].cardInSlot.combatHealth.Value + "\t";
                 }
@@ -67,17 +67,27 @@ public class Field
         {
             for (int j = 0; j < cardField.GetLength(1); j++)
             {
-                if (cardField[i, j] == null || cardField[i, j].cardInSlot.combatHealth.Value <= 0)
+                if (cardField[i, j].cardInSlot == null || cardField[i, j].cardInSlot.combatHealth.Value <= 0)
                 {
-                    cardField[i, j] = null;
+                    cardField[i, j].despawnCard();
                 }
             }
         }
         Debug.Log(this.ToString());
     }
 
-    public void RowAttack(int row)
+    public string RowAttack(int row)
     {
+        if (cardField[0, row].cardInSlot == null && cardField[1, row].cardInSlot == null && cardField[2, row].cardInSlot == null && cardField[3, row].cardInSlot == null)
+        {
+            return "Tie";
+        }else if(cardField[0, row].cardInSlot == null && cardField[1, row].cardInSlot == null)
+        {
+            return "Win";
+        }else if(cardField[2, row].cardInSlot == null && cardField[3, row].cardInSlot == null)
+        {
+            return "Loss";
+        }
         inCombat = true;
         ParseOnAttackEffects(cardField[0, row].cardInSlot, 1);
         RemoveDead();
@@ -87,47 +97,94 @@ public class Field
         RemoveDead();
         ParseOnAttackEffects(cardField[3, row].cardInSlot, -1);
         RemoveDead();
-        Card attackerEnemy;
-        Card attackerFriendly;
+        CardSlot attackerEnemy;
+        CardSlot attackerFriendly;
         if (cardField[1, row].cardInSlot != null)
         {
-            attackerEnemy = cardField[1, row].cardInSlot;
+            attackerEnemy = cardField[1, row];
         }
         else
         {
             if(cardField[0, row].cardInSlot == null)
             {
                 Debug.Log("No Cards in this row for enemies");
-                return;
+                return "Win";
             }
-            attackerEnemy = cardField[0, row].cardInSlot;
+            attackerEnemy = cardField[0, row];
         }
         if (cardField[2, row].cardInSlot != null)
         {
-            attackerFriendly = cardField[2, row].cardInSlot;
+            attackerFriendly = cardField[2, row];
         }
         else
         {
             if(cardField[3, row].cardInSlot == null)
             {
                 Debug.Log("No Cards in this row for allies");
-                return;
+                return "Loss";
             }
-            attackerFriendly = cardField[3, row].cardInSlot;
+            attackerFriendly = cardField[3, row];
         }
+        
         Effect damageFromFriendly = new Effect
         {
-            direction = attackerEnemy.location - attackerFriendly.location,
-            combatDamage = new StatModifier(attackerFriendly.combatDamage.Value * -1, StatModType.Flat)
+            direction = attackerEnemy.cardCordinates - attackerFriendly.cardCordinates,
+            combatDamage = new StatModifier(attackerFriendly.cardInSlot.combatDamage.Value * -1, StatModType.Flat)
         };
-        ApplyEffect(attackerFriendly.location, damageFromFriendly);
+        ApplyEffect(attackerFriendly.cardCordinates, damageFromFriendly);
         Effect damageFromEnemy = new Effect
         {
-            direction = attackerFriendly.location - attackerEnemy.location,
-            combatDamage = new StatModifier(attackerEnemy.combatDamage.Value * -1, StatModType.Flat)
+            direction = attackerFriendly.cardCordinates - attackerEnemy.cardCordinates,
+            combatDamage = new StatModifier(attackerEnemy.cardInSlot.combatDamage.Value * -1, StatModType.Flat)
         };
-        ApplyEffect(attackerEnemy.location, damageFromEnemy);
+        ApplyEffect(attackerEnemy.cardCordinates, damageFromEnemy);
         RemoveDead();
+        inCombat = false;
+        if (cardField[0, row].cardInSlot == null && cardField[1, row].cardInSlot == null && cardField[2, row].cardInSlot == null && cardField[3, row].cardInSlot == null)
+        {
+            return "Tie";
+        }else if(cardField[0, row].cardInSlot == null && cardField[1, row].cardInSlot == null)
+        {
+            return "Win";
+        }else if(cardField[2, row].cardInSlot == null && cardField[3, row].cardInSlot == null)
+        {
+            return "Loss";
+        }else
+        {
+            return "";
+        }
+    }
+
+    public string[] Combat()
+    {
+        extraCardSlots = cardField;
+        bool attacking = true;
+        string rowOne = "";
+        string rowTwo = "";
+        string rowThree = "";
+        int i = 0;
+        while (attacking && i < 1000)
+        {
+            if (rowOne == "")
+            {
+                rowOne = RowAttack(0);
+            }
+            if (rowTwo == "")
+            {
+                rowTwo = RowAttack(1);
+            }
+            if (rowThree == "")
+            {
+                rowThree = RowAttack(2);
+            }
+            if (rowOne != "" && rowTwo != "" && rowThree != "")
+            {
+                attacking = false;
+            }
+            Debug.Log("Row One: " + rowOne + "Row Two: " + rowTwo + "Row Three: " + rowThree);
+            i++;
+        }
+        return new string[] { rowOne, rowTwo, rowThree};
     }
 
     public void ParseOnAttackEffects(Card card, int mod)

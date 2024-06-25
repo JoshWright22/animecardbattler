@@ -5,8 +5,10 @@ using UnityEngine;
 public class CombatSlot : CardSlot
 {
     public GameObject combatCardPrefab;
+    public bool isEnemy;
     public override void spawnCard(Card card)
     {
+        Debug.Log("Spawn Card: " + card);
         if(card == null)
         {
             return;

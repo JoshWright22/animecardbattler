@@ -177,8 +177,8 @@ public class ZeroTwo : Card
         canGainXP = true;
         this.Damage = new CharacterStat(5);
         this.Health = new CharacterStat(5);
-        this.combatDamage = this.Damage;
-        this.combatHealth = this.Health;
+        this.combatDamage = new CharacterStat(5);
+        this.combatHealth = new CharacterStat(5);
     }
 
     public override Effect[] onAttack(){
@@ -208,8 +208,8 @@ public class TutorialGirl : Card
         canGainXP = true;
         this.Damage = new CharacterStat(1);
         this.Health = new CharacterStat(1);
-        this.combatDamage = this.Damage;
-        this.combatHealth = this.Health;
+        this.combatDamage = new CharacterStat(1);
+        this.combatHealth = new CharacterStat(1);
     }
 
     public override Effect[] onBuy(){
@@ -245,8 +245,8 @@ public class Ichigo : Card
         canGainXP = true;
         this.Damage = new CharacterStat(10);
         this.Health = new CharacterStat(10);
-        this.combatDamage = this.Damage;
-        this.combatHealth = this.Health;
+        this.combatDamage = new CharacterStat(10);
+        this.combatHealth = new CharacterStat(10);
     }
 }
 
@@ -265,7 +265,7 @@ public class Strelitzia: Card
     {
         this.Damage = new CharacterStat(25);
         this.Health = new CharacterStat(25);
-        this.combatDamage = this.Damage;
-        this.combatHealth = this.Health;
+        this.combatDamage = new CharacterStat(25);
+        this.combatHealth = new CharacterStat(25);
     }
 }

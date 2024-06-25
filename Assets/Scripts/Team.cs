@@ -7,18 +7,15 @@ public class Team
 {
     public int id;
     public int round;
-    public Card[,] totalCards = new Card[2, 3];
+    public Card[] totalCards = new Card[6];
     
     public Team(string b)
     {
         if (b == "random")
         {
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < totalCards.Length; i++)
             {
-                for (int j = 0; j < 3; j++)
-                {
-                totalCards[i, j] = Card.Create(Card.CardType.Random);
-                }
+                totalCards[i] = Card.Create(Card.CardType.Random);
             }
         }
     }
@@ -28,13 +25,14 @@ public class Team
         id = guid.GetHashCode();
     }
 
-    public Team(int i, int r, Card[,] tc){
+    public Team(int i, int r, Card[] tc){
         id = i;
         round = r;
         totalCards = tc;
     }
 
-    public Team(Card[,] tc){
+    public Team(int r, Card[] tc){
+        round = r;
         totalCards = tc;
         Guid guid = Guid.NewGuid();
         id = guid.GetHashCode();

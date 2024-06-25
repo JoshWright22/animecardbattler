@@ -36,10 +36,13 @@ public class Buymanager : MonoBehaviour
         if (CardData.currentTeam != null)
         {
             alliedTeam = CardData.currentTeam;
-            int i = 0;
+            int i = 6;
             foreach (var card in alliedTeam.totalCards)
             {
-                fieldSlots[i].spawnCard(card);
+                if (fieldSlots[i] != null)
+                {
+                    fieldSlots[i].spawnCard(card);
+                }
                 i++;
             }
         }
@@ -59,6 +62,15 @@ public class Buymanager : MonoBehaviour
 
     private void setData()
     {
+        Card[] cards = new Card[6];
+        int j = 0;
+        for(int i = 6; i < fieldSlots.Length; i++)
+        {
+            cards[j] = fieldSlots[i].cardInSlot;
+            j++;
+        }
+        
+        alliedTeam = new Team(round, cards);
         CardData.currentTeam = alliedTeam;
     }
 
