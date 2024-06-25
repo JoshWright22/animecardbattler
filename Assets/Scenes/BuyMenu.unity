@@ -209,6 +209,7 @@ GameObject:
   - component: {fileID: 23706876}
   - component: {fileID: 23706875}
   - component: {fileID: 23706874}
+  - component: {fileID: 23706877}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -287,6 +288,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 23706872}
   m_CullTransparentMesh: 1
+--- !u!114 &23706877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23706872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d54ff09dbf9b574458d68b91b5a469ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  highlightPrefab: {fileID: 3797813144109525530, guid: aab95f5fc147eb9458cc7d788472ac97, type: 3}
 --- !u!1 &37900742
 GameObject:
   m_ObjectHideFlags: 0

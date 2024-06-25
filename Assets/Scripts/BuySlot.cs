@@ -179,7 +179,6 @@ public class BuySlot : CardSlot, IDropHandler, IPointerDownHandler, IPointerEnte
             tempCard.GetComponent<CardInteract>().card = Card.CreateRank(rank);
             tempCard.GetComponent<CardInteract>().inShop = true;
             this.cardInSlot = tempCard.GetComponent<CardInteract>().card;
-            
         }
     }
 

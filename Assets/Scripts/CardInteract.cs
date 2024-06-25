@@ -109,6 +109,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
             }
             transform.SetParent(dropOnParent);
+            this.GetComponentInParent<CardSlot>().cardInSlot = card;
             this.transform.GetComponentInParent<CardSlot>().OnBuyEffects();
             
         }else if(!inShop && dropOnParent.tag == "CardSlot" && dropOnParent.GetComponent<CardSlot>().canPlace(card))
@@ -138,6 +139,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
                 dropOnParent.GetComponent<CardSlot>().setCard(card);
             }
             transform.SetParent(dropOnParent);
+            this.GetComponentInParent<CardSlot>().cardInSlot = card;
         }else if(!inShop && dropOnParent.tag == "Trash")
         {
             //Dropped cards on trash
@@ -148,8 +150,8 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         {
             //Otherwise reset parent
             transform.SetParent(parentAfterDrag);
+            this.GetComponentInParent<CardSlot>().cardInSlot = card;
         }
-        this.GetComponentInParent<CardSlot>().cardInSlot = card;
         cardRect.anchoredPosition = Vector3.zero;
         cardRect.sizeDelta = Vector2.zero;
         image.raycastTarget = true;

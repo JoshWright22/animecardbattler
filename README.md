@@ -19,10 +19,9 @@ BUY MENU:
 -Card Buy Effects
 -Write Card Descriptions
 -Play Button working
-Finish Animations
-Trash Display
-Background display
-Current max Level display
+-Finish Animations
+-Trash Display
+-Background display
 Basic win and lose combat
 Basic cards through level 3
 Video 2
