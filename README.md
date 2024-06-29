@@ -23,10 +23,10 @@ BUY MENU:
 -Trash Display
 -Background display
 -Basic win and lose combat
-Basic cards through level 3
-Video 2
-sounds effects
 Online and basic playable
+sounds effects
+Video 2
+Basic cards through level 5
 playtests
 Video 3
 Combat Ui functional 
