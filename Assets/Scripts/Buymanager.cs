@@ -112,6 +112,7 @@ public class Buymanager : MonoBehaviour
     public void enterCombat()
     {
         setData();
+        this.GetComponent<API>().GetNewEnemyTeam();
         SceneManager.LoadScene("BattleMenu");
     }
 

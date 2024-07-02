@@ -3669,6 +3669,7 @@ GameObject:
   m_Component:
   - component: {fileID: 716048475}
   - component: {fileID: 716048474}
+  - component: {fileID: 716048476}
   m_Layer: 5
   m_Name: BuyManager
   m_TagString: BuyManager
@@ -3736,6 +3737,18 @@ RectTransform:
   m_AnchoredPosition: {x: 584.6478, y: 514.66174}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &716048476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716048473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d2dd9baa35f6db4faa1b047039c6d0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &750824768
 GameObject:
   m_ObjectHideFlags: 0

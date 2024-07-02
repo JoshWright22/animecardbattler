@@ -6,7 +6,7 @@ AnimatorOverrideController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Tutorial GirlOverride
+  m_Name: TutorialGirlOverride
   m_Controller: {fileID: 9100000, guid: ef21a76d6dab2224786e1c880bbd58f4, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 5c5e71e76017fa74c97d97a9d4ab0ac7, type: 2}

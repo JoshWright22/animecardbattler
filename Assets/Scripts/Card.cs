@@ -8,9 +8,6 @@ using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 [System.Serializable]
-
-
-
 public abstract class Card 
 {
     public enum CardType{
@@ -166,7 +163,7 @@ public class ZeroTwo : Card
 {
     public override bool IsImplimented{  get { return true; } } 
     public override CardType type{ get{ return CardType.ZeroTwo; } }
-    public override string Name { get { return "Zero Two"; } }
+    public override string Name { get { return "ZeroTwo"; } }
     public override string DisplayName{ get { return "Two Zero"; } }
     public override string Description { get { return "<b>On Attack</b>: Deal 5 damage to <sprite name=\"ArrowTop\"><sprite name=\"ArrowTop\">"; } }
     public override string promoteWithName{  get { return "None"; } }
@@ -197,7 +194,7 @@ public class TutorialGirl : Card
 {
     public override bool IsImplimented{  get { return true; } } 
     public override CardType type{ get{ return CardType.TutorialGirl; } }
-    public override string Name { get { return "Tutorial Girl"; } }
+    public override string Name { get { return "TutorialGirl"; } }
     public override string DisplayName{ get { return "Tutorial Chan"; } }
     public override string Description { get { return "<b>On Buy</b>: Give 5 Health to <sprite name=\"ArrowLeft\"> and <sprite name=\"ArrowRight\">"; } }
     public override string promoteWithName{  get { return "None"; } }
@@ -269,3 +266,4 @@ public class Strelitzia: Card
         this.combatHealth = new CharacterStat(25);
     }
 }
+
