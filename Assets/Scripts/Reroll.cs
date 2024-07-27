@@ -8,6 +8,8 @@ public class Reroll : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, 
     [SerializeField]
     private Buymanager buyer;
     public GameObject highlightPrefab;
+    public Animator animator;
+    public ParticleSystem particles;
 
     public void OnPointerDown (PointerEventData eventData) 
 	{
@@ -15,7 +17,7 @@ public class Reroll : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, 
         {
             buyer.respawnAll();
         }
-        
+        animator.Play("Pop");
 	}
 
     public void OnPointerEnter(PointerEventData eventData)

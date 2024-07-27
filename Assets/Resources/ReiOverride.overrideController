@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ReiOverride
+  m_Controller: {fileID: 9100000, guid: ef21a76d6dab2224786e1c880bbd58f4, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: c55f595781c323d4daf3d26e868b3fea, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 57e670e015669924ab5e34c46d6ef7ab, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 261fc4ac17389cb4c9729a02b4463c2a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2097511f0b8dbdc48854e831a3b27a5a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5c5e71e76017fa74c97d97a9d4ab0ac7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 98064fb8356023043bd167ee0f37e05a, type: 2}

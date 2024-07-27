@@ -144,7 +144,7 @@ public class CardInteract : MonoBehaviour, IBeginDragHandler, IEndDragHandler, I
         {
             //Dropped cards on trash
             parentAfterDrag.GetComponent<CardSlot>().despawnCard();
-            buymanager.gold++;
+            buymanager.gold += card.level + 1;
             Destroy(this.gameObject);
         }else
         {

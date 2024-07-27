@@ -4,6 +4,6 @@ using UnityEngine;
 
 public class CardData : MonoBehaviour
 {
-    public static Team currentTeam;
-    public static Team currentEnemyTeam = new Team("random");
+    public static Team currentTeam = null;
+    public static Team currentEnemyTeam = null;
 }

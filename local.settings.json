@@ -1,0 +1,15 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "DefaultEndpointsProtocol=https;AccountName=animebattleapi4;AccountKey=H/beztTA4vzGjzivYMdx2HjQlc7YVk8P/EmxZjDEjj002fXac6UwjF3Y3kvAIoplls2dqWgfjwvQ+AStTA8iLA==;EndpointSuffix=core.windows.net",
+    "FUNCTIONS_EXTENSION_VERSION": "~4",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "WEBSITE_NODE_DEFAULT_VERSION": "~20",
+    "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING": "DefaultEndpointsProtocol=https;AccountName=animebattleapi4;AccountKey=H/beztTA4vzGjzivYMdx2HjQlc7YVk8P/EmxZjDEjj002fXac6UwjF3Y3kvAIoplls2dqWgfjwvQ+AStTA8iLA==;EndpointSuffix=core.windows.net",
+    "WEBSITE_CONTENTSHARE": "animebattleapib340c2",
+    "WEBSITE_RUN_FROM_PACKAGE": "1",
+    "APPINSIGHTS_INSTRUMENTATIONKEY": "fe6ea7e4-e039-4843-b967-a96891456157",
+    "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
+    "SqlConnectionString": "Server=tcp:animebattledatabase.database.windows.net,1433;Initial Catalog=AnimeBattleDatabase;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;Authentication=\"Active Directory Default\";"
+  }
+}

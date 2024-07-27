@@ -20,6 +20,10 @@ public class BattleManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (CardData.currentEnemyTeam == null)
+        {
+            CardData.currentEnemyTeam = new Team("random", CardData.currentTeam.round);
+        }
         int i = 0;
         int j = 0;
         alliedTeam = CardData.currentTeam;
@@ -70,6 +74,8 @@ public class BattleManager : MonoBehaviour
     {
         //Wait
         yield return new WaitForSeconds(10);
+
+        CardData.currentEnemyTeam = null;
 
         //Go back to buy menu
         SceneManager.LoadScene("BuyMenu");

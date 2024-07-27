@@ -25,8 +25,14 @@ public class Buymanager : MonoBehaviour
 
     void newRound()
     {
+        if (CardData.currentTeam == null)
+        {
+            round = 1;
+        }else{
+            round = CardData.currentTeam.round + 1;
+        }
+        
         gold += 11;
-        round++;
         setField();
         respawnAll();
     }
@@ -112,7 +118,7 @@ public class Buymanager : MonoBehaviour
     public void enterCombat()
     {
         setData();
-        this.GetComponent<API>().GetNewEnemyTeam();
+        this.GetComponent<API>().PostCurrentTeam();
         SceneManager.LoadScene("BattleMenu");
     }
 
@@ -128,6 +134,7 @@ public class Buymanager : MonoBehaviour
         textGold.text = "Gold: " + gold.ToString();
         textHealth.text = "Health: " + health.ToString() + "/10";
         textRound.text = "Round: " + round.ToString();
+        this.GetComponent<API>().GetNewEnemyTeam(round);
     }
 
 

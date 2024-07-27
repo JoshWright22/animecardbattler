@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: NezukoOverride
+  m_Controller: {fileID: 9100000, guid: ef21a76d6dab2224786e1c880bbd58f4, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: c55f595781c323d4daf3d26e868b3fea, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0dde9227d066b9344be6cb50a69e3b40, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5c5e71e76017fa74c97d97a9d4ab0ac7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ede771d213c8e9d419e8eb463a9be5d7, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 261fc4ac17389cb4c9729a02b4463c2a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d3487a06792807247a85d60bc7aeb129, type: 2}

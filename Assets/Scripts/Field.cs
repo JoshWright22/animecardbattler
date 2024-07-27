@@ -90,11 +90,8 @@ public class Field
         }
         inCombat = true;
         ParseOnAttackEffects(cardField[0, row].cardInSlot, 1);
-        RemoveDead();
         ParseOnAttackEffects(cardField[1, row].cardInSlot, 1);
-        RemoveDead();
         ParseOnAttackEffects(cardField[2, row].cardInSlot, -1);
-        RemoveDead();
         ParseOnAttackEffects(cardField[3, row].cardInSlot, -1);
         RemoveDead();
         CardSlot attackerEnemy;

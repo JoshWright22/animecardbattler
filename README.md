@@ -23,8 +23,7 @@ BUY MENU:
 -Trash Display
 -Background display
 -Basic win and lose combat
-Online and basic playable
-sounds effects
+-Online and basic playable
 Video 2
 Basic cards through level 5
 playtests
@@ -36,6 +35,7 @@ transition animations and background details
 additional cards and brainstorming card effects
 implementing weird triggers and effects
 balancing
+sounds effects
 Video 4
 EA release?
 Video 5?
