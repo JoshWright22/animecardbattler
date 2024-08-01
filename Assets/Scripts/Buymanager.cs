@@ -55,10 +55,10 @@ public class Buymanager : MonoBehaviour
         field.SetSlots(fieldSlots);
     }
 
-    public void BuyTrigger(Vector2Int location)
+    public void BuyTrigger(Card card)
     {
-        
-        gold = field.ParseOnBuyEffects(location, gold);
+        Effect[] effects = card.onSell();
+        field.ParseOnBuyEffects(card, 1);
     }
 
     public void LevelUpTrigger()

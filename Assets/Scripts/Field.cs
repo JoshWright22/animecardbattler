@@ -203,25 +203,23 @@ public class Field
         }
     }
 
-    public int ParseOnBuyEffects(Vector2Int loc, int gold)
+    public void ParseOnBuyEffects(Card card, int mod)
     {
-        Debug.Log(loc +  " " + gold);
-        if (loc == null)
+        if (card == null)
         {
-            return gold;
+            return;
         }
-        if(cardField[loc.x, loc.y].cardInSlot.onBuy() == null)
+        if(card.onAttack() == null || card.location == null)
         {
-            return gold;
+            return;
         }
-        Effect[] effects = cardField[loc.x, loc.y].cardInSlot.onBuy();
-        Vector2Int startingLocation = loc;
+        Effect[] effects = card.onBuy();
+        Vector2Int startingLocation = card.location;
         foreach (var efct in effects)
         {
-            efct.direction = new Vector2Int(efct.direction.x * -1, efct.direction.y * -1);
+            efct.direction = new Vector2Int(efct.direction.x * mod, efct.direction.y * mod);
             ApplyEffect(startingLocation, efct);
         }
-        return gold;
     }
 
     public void ApplyEffect(Vector2Int startingLocation, Effect effect)

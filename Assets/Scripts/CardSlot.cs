@@ -205,7 +205,7 @@ public class CardSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoin
 
 
     public void OnBuyEffects(){
-        this.buymanager.BuyTrigger(this.cardCordinates);
+        this.buymanager.BuyTrigger(this.cardInSlot);
     }
 
     public virtual bool canPlace(Card card){

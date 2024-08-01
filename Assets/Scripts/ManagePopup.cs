@@ -38,11 +38,22 @@ public class ManagePopup : MonoBehaviour
         //popupRect.pivot = pivot;
         popupRect.anchoredPosition += position;
     }
-    
+
     // Update is called once per frame
     void Update()
     {
+        
         textName.text = card.DisplayName;
-        textDescription.text = card.Description;
+        if (card.level == 0)
+        {
+            textDescription.text = card.DescriptionRankOne;
+        } else if (card.level == 1)
+        {
+            textDescription.text = card.DescriptionRankTwo;
+        }else if (card.level == 2)
+        {
+            textDescription.text = card.DescriptionRankThree;
+        }
+        
     }
 }
